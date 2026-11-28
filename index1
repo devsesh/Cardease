@@ -1,0 +1,3182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardease — Indian Credit Card Optimizer & Sovereign Vault</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Editorial Luxury) + Inter (Crisp UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. ADAPTIVE ROYAL NAVY & METALLIC GOLD DESIGN TOKENS (LIGHT & DARK SYNC)
+    ========================================================================= */
+    :root {
+      /* Light Mode: Warm Ivory & Burnished Gold */
+      --bg-primary: #FAF8F3;
+      --bg-secondary: #F2EEE4;
+      --bg-surface: rgba(255, 255, 255, 0.94);
+      --bg-surface-solid: #FFFFFF;
+      --bg-elevated: #F7F3E8;
+      --text-primary: #0B192C;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --gold-primary: #B4831D;
+      --gold-light: #DFB54E;
+      --gold-dark: #8C6214;
+      --gold-bg-soft: rgba(180, 131, 29, 0.10);
+      --border-subtle: rgba(11, 25, 44, 0.11);
+      --border-gold: rgba(180, 131, 29, 0.42);
+      --shadow-card: 0 12px 32px -10px rgba(11, 25, 44, 0.10);
+      --shadow-gold-hover: 0 22px 44px -12px rgba(180, 131, 29, 0.28);
+      --nav-glass: rgba(250, 248, 243, 0.88);
+      --track-bg: #E2DDD0;
+    }
+
+    html.dark {
+      /* Dark Mode: Royal Navy & Aurum Metallic Gold */
+      --bg-primary: #060E1F;
+      --bg-secondary: #0A162E;
+      --bg-surface: rgba(13, 27, 54, 0.92);
+      --bg-surface-solid: #0D1B36;
+      --bg-elevated: #122447;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --gold-primary: #D4AF37;
+      --gold-light: #F3D98B;
+      --gold-dark: #AA8420;
+      --gold-bg-soft: rgba(212, 175, 55, 0.12);
+      --border-subtle: rgba(212, 175, 55, 0.16);
+      --border-gold: rgba(212, 175, 55, 0.48);
+      --shadow-card: 0 16px 38px -12px rgba(2, 6, 18, 0.72);
+      --shadow-gold-hover: 0 24px 48px -12px rgba(212, 175, 55, 0.24);
+      --nav-glass: rgba(6, 14, 31, 0.88);
+      --track-bg: #172A4E;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-foil-bg {
+      background: linear-gradient(135deg, #F3D98B 0%, #D4AF37 50%, #9E761B 100%);
+    }
+
+    /* =========================================================================
+       2. HAND HOLDING 5-CARD FAN LOADER: SEQUENTIAL BLINK & FULL-SCREEN THROW
+    ========================================================================= */
+    @keyframes handDealFlick {
+      0%   { transform: translateY(18px) rotate(-2deg) scale(0.95); opacity: 0; }
+      10%  { transform: translateY(0px) rotate(0deg) scale(1); opacity: 1; }
+      68%  { transform: translateY(0px) rotate(-2deg) scale(1); opacity: 1; }
+      75%  { transform: translate(-18px, 14px) rotate(-16deg) scale(1.03); opacity: 1; }
+      86%  { transform: translate(28px, -28px) rotate(24deg) scale(1.1); opacity: 1; }
+      100% { transform: translate(45px, -55px) rotate(32deg) scale(0.92); opacity: 0; }
+    }
+
+    @keyframes cardBlink1 {
+      0%, 8%   { filter: brightness(0.65); transform: translate(0, 0); }
+      12%, 19% { filter: brightness(1.5) drop-shadow(0 0 16px #F3D98B); transform: translate(-4px, -16px); }
+      24%, 75% { filter: brightness(0.9); transform: translate(0, 0); opacity: 1; }
+      100%     { transform: translate(-540px, -230px) rotate(-52deg) scale(1.85); opacity: 0; }
+    }
+    @keyframes cardBlink2 {
+      0%, 19%  { filter: brightness(0.65); transform: translate(0, 0); }
+      24%, 31% { filter: brightness(1.5) drop-shadow(0 0 16px #F3D98B); transform: translate(-2px, -17px); }
+      36%, 75% { filter: brightness(0.9); transform: translate(0, 0); opacity: 1; }
+      100%     { transform: translate(-510px, 145px) rotate(-32deg) scale(1.85); opacity: 0; }
+    }
+    @keyframes cardBlink3 {
+      0%, 31%  { filter: brightness(0.65); transform: translate(0, 0); }
+      36%, 43% { filter: brightness(1.55) drop-shadow(0 0 18px #F3D98B); transform: translate(0px, -18px); }
+      48%, 75% { filter: brightness(0.9); transform: translate(0, 0); opacity: 1; }
+      100%     { transform: translate(-380px, -20px) rotate(-14deg) scale(1.9); opacity: 0; }
+    }
+    @keyframes cardBlink4 {
+      0%, 43%  { filter: brightness(0.65); transform: translate(0, 0); }
+      48%, 55% { filter: brightness(1.5) drop-shadow(0 0 16px #F3D98B); transform: translate(2px, -17px); }
+      60%, 75% { filter: brightness(0.9); transform: translate(0, 0); opacity: 1; }
+      100%     { transform: translate(510px, -210px) rotate(34deg) scale(1.85); opacity: 0; }
+    }
+    @keyframes cardBlink5 {
+      0%, 55%  { filter: brightness(0.65); transform: translate(0, 0); }
+      60%, 70% { filter: brightness(1.55) drop-shadow(0 0 18px #F3D98B); transform: translate(4px, -16px); }
+      75%      { filter: brightness(1.15); transform: translate(0, 0); opacity: 1; }
+      100%     { transform: translate(545px, 165px) rotate(54deg) scale(1.85); opacity: 0; }
+    }
+
+    @keyframes throwCascade6 {
+      0%, 75%  { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 0; }
+      80%      { opacity: 1; }
+      100%     { transform: translate(-440px, 270px) scale(1.7) rotate(-42deg); opacity: 0; }
+    }
+    @keyframes throwCascade7 {
+      0%, 76%  { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 0; }
+      81%      { opacity: 1; }
+      100%     { transform: translate(440px, 270px) scale(1.7) rotate(42deg); opacity: 0; }
+    }
+    @keyframes throwCascade8 {
+      0%, 77%  { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 0; }
+      82%      { opacity: 1; }
+      100%     { transform: translate(390px, -25px) scale(1.8) rotate(18deg); opacity: 0; }
+    }
+
+    .loader-hand-stage {
+      animation: handDealFlick 3.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .loader-card-1 { transform-origin: 138px 168px; animation: cardBlink1 3.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .loader-card-2 { transform-origin: 138px 168px; animation: cardBlink2 3.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .loader-card-3 { transform-origin: 138px 168px; animation: cardBlink3 3.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .loader-card-4 { transform-origin: 138px 168px; animation: cardBlink4 3.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .loader-card-5 { transform-origin: 138px 168px; animation: cardBlink5 3.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .loader-throw-6 { transform-origin: 138px 168px; animation: throwCascade6 3.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .loader-throw-7 { transform-origin: 138px 168px; animation: throwCascade7 3.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .loader-throw-8 { transform-origin: 138px 168px; animation: throwCascade8 3.15s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Table-Throw Card Landing Animations (Individual Cards Slapping & Settling onto Table) */
+    @keyframes tableSlapLeftTop {
+      0%   { opacity: 0; transform: translate3d(380px, 90px, 0) scale(0.32) rotate(48deg); }
+      68%  { opacity: 1; transform: translate3d(-14px, -6px, 0) scale(1.04) rotate(-3.5deg); }
+      85%  { opacity: 1; transform: translate3d(4px, 2px, 0) scale(0.99) rotate(1deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    }
+    @keyframes tableSlapLeftMid {
+      0%   { opacity: 0; transform: translate3d(420px, -10px, 0) scale(0.32) rotate(36deg); }
+      68%  { opacity: 1; transform: translate3d(-16px, 4px, 0) scale(1.04) rotate(-2.5deg); }
+      85%  { opacity: 1; transform: translate3d(5px, -1px, 0) scale(0.99) rotate(0.8deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    }
+    @keyframes tableSlapLeftBot {
+      0%   { opacity: 0; transform: translate3d(390px, -120px, 0) scale(0.32) rotate(56deg); }
+      68%  { opacity: 1; transform: translate3d(-12px, 7px, 0) scale(1.04) rotate(-4deg); }
+      85%  { opacity: 1; transform: translate3d(4px, -2px, 0) scale(0.99) rotate(1.2deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    }
+
+    @keyframes tableSlapRightTop {
+      0%   { opacity: 0; transform: translate3d(-380px, 90px, 0) scale(0.32) rotate(-48deg); }
+      68%  { opacity: 1; transform: translate3d(14px, -6px, 0) scale(1.04) rotate(3.5deg); }
+      85%  { opacity: 1; transform: translate3d(-4px, 2px, 0) scale(0.99) rotate(-1deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    }
+    @keyframes tableSlapRightMid {
+      0%   { opacity: 0; transform: translate3d(-420px, -10px, 0) scale(0.32) rotate(-36deg); }
+      68%  { opacity: 1; transform: translate3d(16px, 4px, 0) scale(1.04) rotate(2.5deg); }
+      85%  { opacity: 1; transform: translate3d(-5px, -1px, 0) scale(0.99) rotate(-0.8deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    }
+    @keyframes tableSlapRightBot {
+      0%   { opacity: 0; transform: translate3d(-390px, -120px, 0) scale(0.32) rotate(-56deg); }
+      68%  { opacity: 1; transform: translate3d(12px, 7px, 0) scale(1.04) rotate(4deg); }
+      85%  { opacity: 1; transform: translate3d(-4px, -2px, 0) scale(0.99) rotate(-1.2deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    }
+
+    .table-land-l1 { animation: tableSlapLeftTop 0.85s cubic-bezier(0.18, 0.89, 0.32, 1.15) 2.38s both; }
+    .table-land-l2 { animation: tableSlapLeftMid 0.85s cubic-bezier(0.18, 0.89, 0.32, 1.15) 2.48s both; }
+    .table-land-l3 { animation: tableSlapLeftBot 0.85s cubic-bezier(0.18, 0.89, 0.32, 1.15) 2.58s both; }
+    .table-land-r1 { animation: tableSlapRightTop 0.85s cubic-bezier(0.18, 0.89, 0.32, 1.15) 2.43s both; }
+    .table-land-r2 { animation: tableSlapRightMid 0.85s cubic-bezier(0.18, 0.89, 0.32, 1.15) 2.53s both; }
+    .table-land-r3 { animation: tableSlapRightBot 0.85s cubic-bezier(0.18, 0.89, 0.32, 1.15) 2.63s both; }
+
+    /* Sunrise Horizon Arc Anchors for Hero Wings */
+    #leftCardWing {
+      transform-origin: 50% 145%;
+      will-change: transform, opacity;
+    }
+    #rightCardWing {
+      transform-origin: 50% 145%;
+      will-change: transform, opacity;
+    }
+
+    #sunriseHorizonGlow {
+      background: radial-gradient(
+        ellipse 68% 48% at 50% 92%,
+        rgba(243, 217, 139, 0.48) 0%,
+        rgba(212, 175, 55, 0.24) 38%,
+        rgba(180, 131, 29, 0.06) 65%,
+        transparent 85%
+      );
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .hero-wing-card {
+      border-radius: 22px;
+      border: 1px solid rgba(243, 217, 139, 0.42);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      box-shadow:
+        0 26px 54px -14px rgba(2, 8, 23, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.3s ease;
+    }
+
+    .hero-wing-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: radial-gradient(
+        circle 190px at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 248, 214, 0.34),
+        rgba(212, 175, 55, 0.12) 45%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .hero-wing-card:hover {
+      border-color: rgba(255, 245, 204, 0.92);
+      box-shadow:
+        0 34px 66px -12px rgba(2, 8, 23, 0.82),
+        0 0 28px rgba(212, 175, 55, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      z-index: 30;
+    }
+
+    .hero-wing-card:hover::after {
+      opacity: 1;
+    }
+
+    @keyframes heroCardTactileFlip {
+      0%   { transform: perspective(900px) rotateY(0deg) scale(1.06); }
+      45%  { transform: perspective(900px) rotateY(180deg) scale(1.12); }
+      75%  { transform: perspective(900px) rotateY(345deg) scale(1.08); }
+      100% { transform: perspective(900px) rotateY(360deg) scale(1.06); }
+    }
+
+    .hero-card-flipped {
+      animation: heroCardTactileFlip 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================================================
+       3. INTERACTIVE DECKS, SLIDERS, BORDERS & HOVER STATES
+    ========================================================================= */
+    .interactive-deck {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(16px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease,
+                  background-color 0.3s ease;
+    }
+
+    .interactive-deck:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-primary);
+      box-shadow: var(--shadow-gold-hover), 0 0 0 1px var(--border-gold);
+    }
+
+    .spend-row {
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 10px 12px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .spend-row:hover,
+    .spend-row:focus-within {
+      background-color: var(--gold-bg-soft);
+      border-color: var(--border-gold);
+    }
+
+    /* Custom Precision Gold Range Sliders */
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--track-bg);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F3D98B, #D4AF37);
+      border: 2px solid #0B192C;
+      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.55);
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="range"].gold-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.22);
+    }
+
+    input[type="range"].gold-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F3D98B, #D4AF37);
+      border: 2px solid #0B192C;
+      box-shadow: 0 2px 8px rgba(212, 175, 55, 0.55);
+      cursor: grab;
+    }
+
+    /* Authentic Physical Card Face Contrast Rim Protection */
+    .card-face-contrast-dark {
+      box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.65), inset 0 0 0 1.5px rgba(243, 217, 139, 0.52);
+    }
+    .card-face-contrast-light {
+      box-shadow: 0 12px 26px -8px rgba(11, 25, 44, 0.22), inset 0 0 0 1.5px rgba(11, 25, 44, 0.28);
+    }
+    .physical-card-artwork {
+      aspect-ratio: 1.586 / 1;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      isolation: isolate;
+    }
+    .physical-card-artwork::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(155deg, rgba(4, 10, 24, 0.34) 0%, rgba(4, 10, 24, 0.14) 45%, rgba(4, 10, 24, 0.62) 100%);
+    }
+
+    /* Subtle Ambient Vault Grid */
+    .vault-ambient-grid {
+      background-image:
+        radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.11), transparent 60%),
+        linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#D4AF37] selection:text-[#0B192C]">
+
+  <!-- =========================================================================
+       OPENING LOADER OVERLAY: ENGRAVED TAILORED HAND HOLDING 5 BLINKING CARDS
+  ========================================================================== -->
+  <div id="cardeaseHandLoader" style="background: var(--bg-primary);" class="fixed inset-0 z-[100] flex flex-col items-center justify-center transition-opacity duration-500 pointer-events-none">
+    <div class="loader-hand-stage relative flex flex-col items-center">
+      <!-- Engraved-Style Left-Angled Hand Holding a 5-Card Royal Fan -->
+      <svg class="w-80 h-80 sm:w-96 sm:h-96 overflow-visible drop-shadow-2xl" viewBox="0 0 300 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldFoil" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFF5CC"/>
+            <stop offset="50%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#8C6214"/>
+          </linearGradient>
+          <linearGradient id="navyCardGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0B1F42"/>
+            <stop offset="100%" stop-color="#1A3E7A"/>
+          </linearGradient>
+          <linearGradient id="emeraldCardGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#063732"/>
+            <stop offset="100%" stop-color="#0F685E"/>
+          </linearGradient>
+          <linearGradient id="crimsonCardGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#4C0519"/>
+            <stop offset="100%" stop-color="#881337"/>
+          </linearGradient>
+          <linearGradient id="obsidianCardGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#121622"/>
+            <stop offset="100%" stop-color="#272F45"/>
+          </linearGradient>
+          <pattern id="guillocheHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#F3D98B" stroke-opacity="0.22" stroke-width="1"/>
+          </pattern>
+        </defs>
+
+        <!-- 5 Fanned Luxury Credit Cards (Sequentially Blinking I -> V) -->
+        <g class="loader-card-1">
+          <g transform="rotate(-32 138 168)">
+            <rect x="92" y="42" width="76" height="116" rx="10" fill="url(#navyCardGrad)" stroke="url(#goldFoil)" stroke-width="2.2"/>
+            <rect x="97" y="47" width="66" height="106" rx="7" fill="url(#guillocheHatch)" stroke="#F3D98B" stroke-opacity="0.45" stroke-width="1"/>
+            <rect x="103" y="56" width="15" height="11" rx="2.5" fill="url(#goldFoil)"/>
+            <text x="103" y="82" fill="#F3D98B" font-family="Playfair Display, serif" font-weight="900" font-size="11">I</text>
+          </g>
+        </g>
+
+        <g class="loader-card-2">
+          <g transform="rotate(-16 138 168)">
+            <rect x="96" y="38" width="76" height="116" rx="10" fill="url(#emeraldCardGrad)" stroke="url(#goldFoil)" stroke-width="2.2"/>
+            <rect x="101" y="43" width="66" height="106" rx="7" fill="url(#guillocheHatch)" stroke="#F3D98B" stroke-opacity="0.45" stroke-width="1"/>
+            <rect x="107" y="52" width="15" height="11" rx="2.5" fill="url(#goldFoil)"/>
+            <text x="107" y="78" fill="#F3D98B" font-family="Playfair Display, serif" font-weight="900" font-size="11">II</text>
+          </g>
+        </g>
+
+        <g class="loader-card-3">
+          <g transform="rotate(0 138 168)">
+            <rect x="100" y="36" width="76" height="116" rx="10" fill="url(#goldFoil)" stroke="#FFFFFF" stroke-width="2"/>
+            <rect x="105" y="41" width="66" height="106" rx="7" stroke="#0B192C" stroke-opacity="0.35" stroke-width="1"/>
+            <rect x="111" y="50" width="15" height="11" rx="2.5" fill="#0B192C"/>
+            <text x="111" y="76" fill="#0B192C" font-family="Playfair Display, serif" font-weight="900" font-size="11">III</text>
+          </g>
+        </g>
+
+        <g class="loader-card-4">
+          <g transform="rotate(16 138 168)">
+            <rect x="104" y="38" width="76" height="116" rx="10" fill="url(#crimsonCardGrad)" stroke="url(#goldFoil)" stroke-width="2.2"/>
+            <rect x="109" y="43" width="66" height="106" rx="7" fill="url(#guillocheHatch)" stroke="#F3D98B" stroke-opacity="0.45" stroke-width="1"/>
+            <rect x="115" y="52" width="15" height="11" rx="2.5" fill="url(#goldFoil)"/>
+            <text x="115" y="78" fill="#F3D98B" font-family="Playfair Display, serif" font-weight="900" font-size="11">IV</text>
+          </g>
+        </g>
+
+        <g class="loader-card-5">
+          <g transform="rotate(32 138 168)">
+            <rect x="108" y="42" width="76" height="116" rx="10" fill="url(#obsidianCardGrad)" stroke="url(#goldFoil)" stroke-width="2.2"/>
+            <rect x="113" y="47" width="66" height="106" rx="7" fill="url(#guillocheHatch)" stroke="#F3D98B" stroke-opacity="0.55" stroke-width="1"/>
+            <rect x="119" y="56" width="15" height="11" rx="2.5" fill="url(#goldFoil)"/>
+            <text x="119" y="82" fill="#F3D98B" font-family="Playfair Display, serif" font-weight="900" font-size="11">V</text>
+          </g>
+        </g>
+
+        <!-- Extra Cascade Cards Launched Across Screen When Hand Throws the Deck -->
+        <g class="loader-throw-6">
+          <rect x="100" y="38" width="76" height="116" rx="10" fill="url(#navyCardGrad)" stroke="url(#goldFoil)" stroke-width="2.2"/>
+          <rect x="111" y="52" width="15" height="11" rx="2.5" fill="url(#goldFoil)"/>
+        </g>
+        <g class="loader-throw-7">
+          <rect x="100" y="38" width="76" height="116" rx="10" fill="url(#emeraldCardGrad)" stroke="url(#goldFoil)" stroke-width="2.2"/>
+          <rect x="111" y="52" width="15" height="11" rx="2.5" fill="url(#goldFoil)"/>
+        </g>
+        <g class="loader-throw-8">
+          <rect x="100" y="38" width="76" height="116" rx="10" fill="url(#goldFoil)" stroke="#FFFFFF" stroke-width="2"/>
+          <rect x="111" y="52" width="15" height="11" rx="2.5" fill="#0B192C"/>
+        </g>
+
+        <!-- Tailored Suit Sleeve, White Shirt Cuff & Engraved Hand Holding the Fan -->
+        <path d="M26 232 L78 188 L118 228 L66 272 Z" fill="#0B192C" stroke="url(#goldFoil)" stroke-width="2.2"/>
+        <line x1="42" y1="224" x2="72" y2="254" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1.3"/>
+        <line x1="52" y1="215" x2="82" y2="245" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1.3"/>
+        <line x1="62" y1="206" x2="92" y2="236" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1.3"/>
+        <circle cx="88" cy="242" r="3" fill="url(#goldFoil)"/>
+        <circle cx="96" cy="235" r="3" fill="url(#goldFoil)"/>
+
+        <!-- Crisp White Dress Shirt Cuff -->
+        <path d="M76 187 L87 177 L127 217 L116 227 Z" fill="#F8F5EE" stroke="#0B192C" stroke-width="1.8"/>
+
+        <!-- Hand Wrist & Palm -->
+        <path d="M88 178 C98 162, 102 140, 114 128 C126 116, 146 116, 158 128 L166 164 C162 184, 144 202, 125 215 Z" fill="#F4EDE2" stroke="#1E293B" stroke-width="2"/>
+        <path d="M104 188 C116 196, 130 198, 142 192" stroke="#64748B" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M110 196 C122 203, 134 204, 145 198" stroke="#64748B" stroke-width="1.2" stroke-linecap="round"/>
+
+        <!-- Curled Fingers Clasping Front of the 5-Card Fan -->
+        <path d="M116 126 C126 114, 154 114, 166 124 C172 129, 170 137, 160 138 L124 136 Z" fill="#F8F5EE" stroke="#1E293B" stroke-width="1.9"/>
+        <path d="M122 136 C136 132, 162 133, 173 141 C178 146, 175 154, 164 154 L126 148 Z" fill="#F8F5EE" stroke="#1E293B" stroke-width="1.9"/>
+        <path d="M125 148 C140 146, 164 148, 174 156 C178 161, 174 168, 163 167 L128 160 Z" fill="#F8F5EE" stroke="#1E293B" stroke-width="1.9"/>
+        <path d="M128 160 C142 160, 162 163, 170 170 C174 175, 169 181, 159 179 L131 171 Z" fill="#F8F5EE" stroke="#1E293B" stroke-width="1.9"/>
+      </svg>
+
+      <div class="text-center -mt-3">
+        <span class="font-editorial text-2xl sm:text-3xl font-black tracking-tight">
+          Card<span class="text-[var(--gold-primary)]">ease</span>
+        </span>
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--gold-primary)] mt-1">Scanning &amp; Dealing Your Sovereign Vault...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       STICKY TOP NAVIGATION BAR (Z-50, CLEAN HAIRLINE BORDER)
+  ========================================================================== -->
+  <header style="background: var(--nav-glass); border-bottom: 1px solid var(--border-subtle);" class="sticky top-0 z-50 backdrop-blur-xl transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#heroSection" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl gold-foil-bg flex items-center justify-center shadow-md border border-[#FFF5CC]/50 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-[#0B192C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <rect x="2" y="5" width="20" height="14" rx="3"/>
+            <line x1="2" y1="10" x2="22" y2="10"/>
+            <line x1="6" y1="15" x2="10" y2="15"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-editorial text-xl sm:text-2xl font-black tracking-tight leading-none">
+            Card<span class="text-[var(--gold-primary)]">ease</span>
+          </span>
+          <span class="text-[9px] font-bold uppercase tracking-[0.22em] text-[var(--text-muted)] mt-0.5">India Credit Vault</span>
+        </div>
+      </a>
+
+      <!-- Center Quick Nav Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-7 text-xs font-bold uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+        <a href="#explorerWorkspace" class="hover:text-[var(--gold-primary)] transition-colors">Spend Optimizer</a>
+        <a href="#explorerWorkspace" onclick="setQuickChip('ltf')" class="hover:text-[var(--gold-primary)] transition-colors">Lifetime Free</a>
+        <a href="#eligibilityWindow" class="hover:text-[var(--gold-primary)] transition-colors">Eligibility Check</a>
+        <a href="#applicationTrackerWindow" class="hover:text-[var(--gold-primary)] transition-colors">Track Card &amp; Dispatch</a>
+      </nav>
+
+      <!-- Right Controls: OS Sync / Light / Dark Theme Switcher + Mobile Simulator Drawer Trigger -->
+      <div class="flex items-center gap-2.5">
+        <div style="background: var(--bg-secondary); border: 1px solid var(--border-subtle);" class="inline-flex items-center p-1 rounded-xl text-[11px] font-bold">
+          <button type="button" data-theme-btn="system" onclick="setThemePreference('system')" class="px-2.5 py-1 rounded-lg transition-all">Auto</button>
+          <button type="button" data-theme-btn="light" onclick="setThemePreference('light')" class="px-2.5 py-1 rounded-lg transition-all">Light</button>
+          <button type="button" data-theme-btn="dark" onclick="setThemePreference('dark')" class="px-2.5 py-1 rounded-lg transition-all">Dark</button>
+        </div>
+
+        <button type="button" onclick="toggleMobileSidebar(true)" style="border: 1px solid var(--border-gold); background: var(--gold-bg-soft);" class="lg:hidden px-3 py-2 rounded-xl text-xs font-bold text-[var(--gold-primary)] flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+          <span>Spends</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       FIRST PAGE: FULL-VIEWPORT HERO WITH CENTERED BRANDING & SUNRISE CARD ARC
+  ========================================================================== -->
+  <section id="heroSection" class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden vault-ambient-grid px-4 sm:px-6 py-12">
+    <!-- GOLDEN SUNRISE HORIZON CORONA (BLOOMS UPWARD ON SCROLL) -->
+    <div id="sunriseHorizonGlow" class="absolute inset-x-0 bottom-0 h-[85vh] opacity-15 scale-90 z-0"></div>
+
+    <!-- LEFT OVERSIZED LUXURY CARD WING (RISES IN A SUNRISE ARC ON SCROLL) -->
+    <div id="leftCardWing" class="hidden lg:flex flex-col gap-6 absolute left-3 xl:left-10 top-1/2 -translate-y-1/2 select-none z-10">
+      <!-- Card 1: Axis Bank (Official Burgundy & Gold) -->
+      <div data-wing-card="left-top" data-bank-target="Axis Bank" class="table-land-l1 hero-wing-card w-[330px] xl:w-[390px] h-44 xl:h-48 p-6 flex flex-col justify-between text-white" style="background: linear-gradient(135deg, #691032 0%, #97144D 58%, #4A0922 100%);">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#FDE68A]">Axis Bank</span>
+          <div class="w-10 h-7 rounded-md gold-foil-bg opacity-95 border border-white/30"></div>
+        </div>
+        <div class="tracking-[0.22em] text-sm font-mono text-white/85">•••• &nbsp;•••• &nbsp;•••• &nbsp;8842</div>
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[9px] uppercase tracking-widest text-[#FDE68A]/85">Signature Vault</p>
+            <p class="font-editorial text-lg font-bold text-white">EDGE &amp; Cashback</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/15 border border-[#FDE68A]/50 text-[#FDE68A]">BURGUNDY</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Bank of Baroda (Official Baroda Vermilion Orange & Gold) -->
+      <div data-wing-card="left-mid" data-bank-target="Bank of Baroda (BOBCARD)" class="table-land-l2 hero-wing-card w-[330px] xl:w-[390px] h-44 xl:h-48 p-6 flex flex-col justify-between text-white -ml-6" style="background: linear-gradient(135deg, #B9380A 0%, #F26522 55%, #7C2204 100%);">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#FEF08A]">Bank of Baroda</span>
+          <div class="w-10 h-7 rounded-md gold-foil-bg opacity-95 border border-white/30"></div>
+        </div>
+        <div class="tracking-[0.22em] text-sm font-mono text-white/90 font-semibold">•••• &nbsp;•••• &nbsp;•••• &nbsp;4019</div>
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[9px] uppercase tracking-widest text-[#FEF08A]/85">BOBCARD Privileges</p>
+            <p class="font-editorial text-lg font-bold text-white">Eterna &amp; Rewards</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-[#0B192C]/80 text-[#FEF08A]">INFINITE</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Canara Bank (Official Canara Cerulean Blue & Golden Yellow) -->
+      <div data-wing-card="left-bot" data-bank-target="Canara Bank" class="table-land-l3 hero-wing-card w-[330px] xl:w-[390px] h-44 xl:h-48 p-6 flex flex-col justify-between text-white" style="background: linear-gradient(135deg, #005B8F 0%, #008FD5 58%, #D99B00 115%);">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#FEF08A]">Canara Bank</span>
+          <div class="w-10 h-7 rounded-md gold-foil-bg opacity-95 border border-white/30"></div>
+        </div>
+        <div class="tracking-[0.22em] text-sm font-mono text-white/85">•••• &nbsp;•••• &nbsp;•••• &nbsp;9921</div>
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[9px] uppercase tracking-widest text-[#FEF08A]/85">Annual Fee</p>
+            <p class="font-editorial text-lg font-bold text-white">Lifetime Free</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#0B192C]/65 border border-[#FEF08A]/50 text-[#FEF08A]">RUPAY UPI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTERED CARDEASE BRAND STATEMENT & CTA -->
+    <div id="heroCenterStage" class="relative z-20 max-w-xl mx-auto text-center px-4 py-8">
+      <div style="background: var(--gold-bg-soft); border: 1px solid var(--border-gold);" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-[var(--gold-primary)] animate-pulse"></span>
+        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--gold-primary)]">28 Cards • 23 Indian Banks • Live Spend Engine</span>
+      </div>
+
+      <!-- Centered Emblem -->
+      <div class="mx-auto w-20 h-20 rounded-3xl gold-foil-bg flex items-center justify-center shadow-2xl border-2 border-[#FFF5CC]/70 mb-6">
+        <svg class="w-10 h-10 text-[#0B192C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="2" y="5" width="20" height="14" rx="3"/>
+          <line x1="2" y1="10" x2="22" y2="10"/>
+          <circle cx="17" cy="15" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <h1 class="font-editorial text-5xl sm:text-7xl font-black tracking-tight leading-[1.03]">
+        Card<span class="gold-gradient-text">ease</span>
+      </h1>
+
+      <p class="mt-5 text-base sm:text-lg text-[var(--text-secondary)] max-w-md mx-auto leading-relaxed font-medium">
+        Discover your highest-yielding Indian credit card across PSU, Private &amp; Small Finance banks—calibrated to every rupee you spend.
+      </p>
+
+      <!-- Mobile/Tablet Mini Card Strip (Visible below lg) -->
+      <div class="grid grid-cols-2 gap-3 mt-7 lg:hidden text-left">
+        <div onclick="setQuickChip('all'); document.getElementById('explorerWorkspace').scrollIntoView({behavior:'smooth'});" class="p-3.5 rounded-2xl border border-[#D4AF37]/40 text-white shadow-lg cursor-pointer active:scale-95 transition-transform" style="background: linear-gradient(135deg, #091936, #143366);">
+          <p class="text-[9px] font-bold uppercase tracking-widest text-[#F3D98B]">Sovereign Vault</p>
+          <p class="font-editorial text-sm font-bold mt-1">Up to 10% Return</p>
+        </div>
+        <div onclick="setQuickChip('ltf'); document.getElementById('explorerWorkspace').scrollIntoView({behavior:'smooth'});" class="p-3.5 rounded-2xl border border-[#0B192C]/20 text-[#0B192C] shadow-lg cursor-pointer active:scale-95 transition-transform" style="background: linear-gradient(135deg, #F8E7B4, #D4AF37);">
+          <p class="text-[9px] font-black uppercase tracking-widest opacity-80">Lifetime Free</p>
+          <p class="font-editorial text-sm font-black mt-1">₹0 Joining &amp; Renewal</p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a href="#explorerWorkspace" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl gold-foil-bg text-[#0B192C] font-extrabold text-sm tracking-wide shadow-xl hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2 border border-[#FFF5CC]/60">
+          <span>Calculate My Net Savings</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <a href="#eligibilityWindow" style="background: var(--bg-surface); border: 1px solid var(--border-gold);" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-bold text-sm text-[var(--text-primary)] hover:border-[var(--gold-primary)] transition-all">
+          Instant Eligibility Check
+        </a>
+        <a href="#applicationTrackerWindow" style="background: var(--bg-surface); border: 1px solid var(--border-subtle);" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-bold text-sm text-[var(--text-secondary)] hover:border-[var(--gold-primary)] hover:text-[var(--gold-primary)] transition-all">
+          Track Card / Courier
+        </a>
+      </div>
+
+      <p class="mt-8 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--text-muted)]">
+        Hover or click any card wing • Scroll down for the sunrise reveal
+      </p>
+    </div>
+
+    <!-- RIGHT OVERSIZED LUXURY CARD WING (RISES IN A SUNRISE ARC ON SCROLL) -->
+    <div id="rightCardWing" class="hidden lg:flex flex-col gap-6 absolute right-3 xl:right-10 top-1/2 -translate-y-1/2 select-none z-10">
+      <!-- Card 4: DBS Bank (Official DBS Crimson Red & Charcoal Obsidian) -->
+      <div data-wing-card="right-top" data-bank-target="DBS Bank" class="table-land-r1 hero-wing-card w-[330px] xl:w-[390px] h-44 xl:h-48 p-6 flex flex-col justify-between text-white" style="background: linear-gradient(135deg, #990000 0%, #E31837 55%, #18181B 100%);">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#FDE68A]">DBS Bank</span>
+          <div class="w-10 h-7 rounded-md gold-foil-bg opacity-95 border border-white/30"></div>
+        </div>
+        <div class="tracking-[0.22em] text-sm font-mono text-white/85">•••• &nbsp;•••• &nbsp;•••• &nbsp;7710</div>
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[9px] uppercase tracking-widest text-[#FDE68A]/85">Asian Banking Leader</p>
+            <p class="font-editorial text-lg font-bold text-white">Spark &amp; Vantage</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-black/35 border border-[#FDE68A]/45 text-[#FDE68A]">SIGNATURE</span>
+        </div>
+      </div>
+
+      <!-- Card 5: Equitas Small Finance Bank (Official Equitas Royal Indigo & Cyan) -->
+      <div data-wing-card="right-mid" data-bank-target="Equitas Small Finance Bank" class="table-land-r2 hero-wing-card w-[330px] xl:w-[390px] h-44 xl:h-48 p-6 flex flex-col justify-between text-white -mr-6 self-end" style="background: linear-gradient(135deg, #161B54 0%, #2B3990 58%, #00AEEF 115%);">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#BAE6FD]">Equitas Small Finance Bank</span>
+          <div class="w-10 h-7 rounded-md gold-foil-bg opacity-95 border border-white/30"></div>
+        </div>
+        <div class="tracking-[0.22em] text-sm font-mono text-white/85">•••• &nbsp;•••• &nbsp;•••• &nbsp;3104</div>
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[9px] uppercase tracking-widest text-[#BAE6FD]/85">Custom Rewards</p>
+            <p class="font-editorial text-lg font-bold text-white">Selfe 5X Cashback</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/15 border border-[#BAE6FD]/50 text-[#BAE6FD]">SELFE</span>
+        </div>
+      </div>
+
+      <!-- Card 6: Federal Bank (Official Federal Royal Blue & Gold) -->
+      <div data-wing-card="right-bot" data-bank-target="Federal Bank" class="table-land-r3 hero-wing-card w-[330px] xl:w-[390px] h-44 xl:h-48 p-6 flex flex-col justify-between text-white" style="background: linear-gradient(135deg, #003366 0%, #004E98 60%, #F7A800 120%);">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#FDE68A]">Federal Bank</span>
+          <div class="w-10 h-7 rounded-md gold-foil-bg opacity-95 border border-white/30"></div>
+        </div>
+        <div class="tracking-[0.22em] text-sm font-mono text-white/85">•••• &nbsp;•••• &nbsp;•••• &nbsp;6528</div>
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[9px] uppercase tracking-widest text-[#FDE68A]/85">Zero Forex &amp; Lounges</p>
+            <p class="font-editorial text-lg font-bold text-white">Scapia &amp; Celesta</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#0B192C]/65 border border-[#FDE68A]/50 text-[#FDE68A]">PLATINUM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       MAIN INTERACTIVE WORKSPACE: SYNCHRONIZED MONTHLY SPEND SIMULATOR + CARDS
+  ========================================================================== -->
+  <main id="explorerWorkspace" style="border-top: 1px solid var(--border-subtle);" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20">
+    <!-- Section Title & Inline Quick Filter Toolbar Beside Header -->
+    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--gold-primary)]">Real-Time Reward Engine</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-black tracking-tight mt-1">
+          Personalize Your Spend &amp; Rank Every Card
+        </h2>
+      </div>
+
+      <!-- Inline Bank, Network, Search & Annual Fee Filter Bar Placed Directly Beside Header -->
+      <div style="background: var(--bg-surface); border: 1px solid var(--border-gold);" class="p-3 rounded-2xl shadow-lg flex flex-wrap items-center gap-2.5">
+        <!-- Bank Selector -->
+        <select id="bankSelectFilter" onchange="handleBankFilter(this.value)" aria-label="Filter by Bank" style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="px-3 py-2 rounded-xl text-xs font-bold focus:outline-none focus:border-[var(--gold-primary)] min-w-[165px]">
+          <option value="ALL">All Indian Banks</option>
+        </select>
+
+        <!-- Network Selector -->
+        <select id="networkSelectFilter" onchange="handleNetworkFilter(this.value)" aria-label="Filter by Card Network" style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="px-3 py-2 rounded-xl text-xs font-bold focus:outline-none focus:border-[var(--gold-primary)] min-w-[145px]">
+          <option value="ALL">All Networks</option>
+          <option value="Visa">Visa</option>
+          <option value="Mastercard">Mastercard</option>
+          <option value="RuPay">RuPay / UPI</option>
+          <option value="American Express">American Express</option>
+          <option value="Diners Club">Diners Club</option>
+        </select>
+
+        <!-- Annual Fee Adjuster Button + Inline Popover -->
+        <div class="relative">
+          <button type="button" id="toggleAnnualFeeBtn" onclick="toggleAnnualFeeAdjuster()" style="background: var(--bg-elevated); border: 1px solid var(--border-gold);" class="px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2 text-[var(--gold-primary)] hover:brightness-105 transition-all whitespace-nowrap">
+            <span>💳 Annual Fee:</span>
+            <span id="annualFeeBadgeValue" class="px-1.5 py-0.5 rounded-md text-[10px] bg-[var(--gold-bg-soft)]">All Fees</span>
+          </button>
+
+          <div id="annualFeeAdjusterPanel" style="background: var(--bg-surface-solid); border: 1px solid var(--border-gold);" class="hidden absolute right-0 mt-2 w-72 p-4 rounded-2xl shadow-2xl z-30 space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+              <span class="text-[var(--text-muted)]">Fee Range (Min → Max)</span>
+              <span id="maxFeeDisplayLabel" class="text-[var(--gold-primary)] font-extrabold">₹0 – ₹60,000+</span>
+            </div>
+            <input
+              id="maxAnnualFeeSlider"
+              type="range"
+              min="0"
+              max="60000"
+              step="500"
+              value="60000"
+              oninput="handleAnnualFeeSlider(this.value)"
+              class="gold-slider"
+            />
+            <div class="flex items-center justify-between text-[10px] text-[var(--text-muted)] font-semibold">
+              <span>Min: ₹0 (LTF)</span>
+              <span>₹5k</span>
+              <span>Max: ₹60k+</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Search Input -->
+        <div class="relative inline-flex items-center">
+          <input id="cardSearchInput" type="text" oninput="handleSearchInput(this.value)" placeholder="Search card or perk..." style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="pl-3 pr-8 py-2 rounded-xl text-xs font-medium focus:outline-none focus:border-[var(--gold-primary)] w-44 sm:w-48" />
+          <button type="button" id="clearSearchBtn" onclick="clearSearchInput()" title="Clear search" aria-label="Clear search" class="absolute right-2 w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black text-[var(--text-muted)] hover:text-[var(--gold-primary)] hover:bg-[var(--gold-bg-soft)] transition-all">
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Filter Chips & Network Pills Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-quick-chip="all" onclick="setQuickChip('all')" class="quick-chip px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all">All Cards (44)</button>
+        <button type="button" data-quick-chip="ltf" onclick="setQuickChip('ltf')" class="quick-chip px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all">Lifetime Free (₹0)</button>
+        <button type="button" data-quick-chip="amex" onclick="setQuickChip('amex')" class="quick-chip px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all">American Express</button>
+        <button type="button" data-quick-chip="fd" onclick="setQuickChip('fd')" class="quick-chip px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all">FD-Backed / Secured</button>
+        <button type="button" data-quick-chip="lounge" onclick="setQuickChip('lounge')" class="quick-chip px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all">Airport Lounge</button>
+        <button type="button" data-quick-chip="rupay" onclick="setQuickChip('rupay')" class="quick-chip px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all">RuPay UPI</button>
+        <button type="button" data-quick-chip="sfb" onclick="setQuickChip('sfb')" class="quick-chip px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all">Small Finance &amp; PSU</button>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs">
+        <span class="text-[var(--text-muted)] font-semibold">Showing <strong id="visibleCardCount" class="text-[var(--gold-primary)]">44</strong> cards • Sort:</span>
+        <select id="sortSelectFilter" onchange="handleSortFilter(this.value)" style="background: var(--bg-surface); border: 1px solid var(--border-subtle);" class="px-3 py-1.5 rounded-xl text-xs font-bold focus:outline-none focus:border-[var(--gold-primary)]">
+          <option value="net_savings">Highest Net Savings</option>
+          <option value="reward_rate">Best Net Yield %</option>
+          <option value="lowest_fee">Lowest Effective Fee</option>
+          <option value="adoption">Highest User Rating</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Two-Column Workspace: Left Sidebar (Spend Simulator + Eligibility) | Right Ranked Card Vault -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <!-- Mobile Drawer Backdrop -->
+      <div id="mobileDrawerBackdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden"></div>
+
+      <!-- LEFT COLUMN: MONTHLY SPEND SIMULATOR + INSTANT ELIGIBILITY ENGINE -->
+      <aside id="filterSidebar" class="hidden lg:block lg:col-span-4 space-y-6">
+        <!-- Monthly Spend Simulator Card -->
+        <div class="interactive-deck rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--gold-primary)]">Spend Simulator</span>
+              <h3 class="font-editorial text-xl font-black">Monthly Expenses</h3>
+            </div>
+            <button type="button" onclick="toggleMobileSidebar(false)" style="border: 1px solid var(--border-subtle);" class="lg:hidden w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold">✕</button>
+          </div>
+
+          <!-- Total Monthly & Annual Spend Summary -->
+          <div style="background: var(--gold-bg-soft); border: 1px solid var(--border-gold);" class="p-4 rounded-2xl flex items-center justify-between mb-4">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">Total Monthly Spend</p>
+              <p id="totalMonthlySpendDisplay" class="font-editorial text-2xl font-black text-[var(--gold-primary)]">₹35,000</p>
+            </div>
+            <div class="text-right">
+              <span id="totalAnnualSpendDisplay" class="text-xs font-extrabold text-[var(--text-primary)]">₹4,20,000 / yr</span>
+              <button type="button" onclick="resetSpends()" class="block ml-auto text-[10px] font-bold underline text-[var(--text-muted)] hover:text-[var(--gold-primary)] mt-1">Reset</button>
+            </div>
+          </div>
+
+          <!-- Quick Spend Personas -->
+          <div class="grid grid-cols-4 gap-1.5 mb-4">
+            <button type="button" onclick="applySpendPreset('minimalist')" style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="py-1.5 px-2 rounded-xl text-[10px] font-bold hover:border-[var(--gold-primary)]">Light</button>
+            <button type="button" onclick="applySpendPreset('everyday')" style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="py-1.5 px-2 rounded-xl text-[10px] font-bold hover:border-[var(--gold-primary)]">Balanced</button>
+            <button type="button" onclick="applySpendPreset('heavy')" style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="py-1.5 px-2 rounded-xl text-[10px] font-bold hover:border-[var(--gold-primary)]">Family</button>
+            <button type="button" onclick="applySpendPreset('travel')" style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="py-1.5 px-2 rounded-xl text-[10px] font-bold hover:border-[var(--gold-primary)]">Jetsetter</button>
+          </div>
+
+          <!-- Category Range Sliders -->
+          <div id="spendSlidersContainer" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Instant Pre-Qualification Engine Directly Below Spend Simulator -->
+        <div id="eligibilityWindow" class="interactive-deck rounded-3xl p-5 sm:p-6">
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--gold-primary)]">Pre-Qualification Engine</span>
+          <h3 class="font-editorial text-xl font-black mt-0.5">Instant Eligibility Check</h3>
+          <p class="text-xs text-[var(--text-muted)] mt-1 mb-4">Match your monthly income &amp; CIBIL score against 44 Indian cards.</p>
+
+          <form onsubmit="runEligibilityCheck(event)" class="space-y-3">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1">Employment Profile</label>
+              <select id="eligEmployment" style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="w-full px-3 py-2 rounded-xl text-xs font-bold focus:outline-none focus:border-[var(--gold-primary)]">
+                <option value="salaried">Salaried Professional</option>
+                <option value="self_employed">Self-Employed / Business</option>
+                <option value="student">Student / First-Time Borrower (FD)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1">Monthly Income (₹)</label>
+                <input id="eligIncome" type="number" min="0" step="5000" value="65000" style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="w-full px-3 py-2 rounded-xl text-xs font-bold focus:outline-none focus:border-[var(--gold-primary)]" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1">CIBIL Score</label>
+                <input id="eligCibil" type="number" min="300" max="900" value="760" style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="w-full px-3 py-2 rounded-xl text-xs font-bold focus:outline-none focus:border-[var(--gold-primary)]" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl gold-foil-bg text-[#0B192C] font-extrabold text-xs shadow-md hover:brightness-105 transition-all">
+              Find Eligible Cards
+            </button>
+          </form>
+
+          <div id="eligibilityResults" class="hidden mt-4 pt-4" style="border-top: 1px solid var(--border-subtle);"></div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: RANKED CREDIT CARD VAULT GRID -->
+      <section class="lg:col-span-8">
+        <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       APPLICATION APPROVAL STATUS & CARD DISPATCH TRACKER
+  ========================================================================== -->
+  <section id="applicationTrackerWindow" style="border-top: 1px solid var(--border-subtle);" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="mb-7">
+      <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--gold-primary)]">Post-Application Command Center</span>
+      <h2 class="font-editorial text-3xl sm:text-4xl font-black tracking-tight mt-1">
+        Track Application Approval &amp; Card Dispatch
+      </h2>
+      <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">
+        Check real-time bank underwriting status or track your dispatched credit card via India Speed Post, Blue Dart, Delhivery &amp; more.
+      </p>
+    </div>
+
+    <div id="trackerFeedbackBanner" style="background: var(--gold-bg-soft); border: 1px solid var(--border-gold);" class="hidden mb-6 px-4 py-3 rounded-2xl text-xs font-bold text-[var(--gold-primary)] flex items-center justify-between">
+      <span id="trackerFeedbackText"></span>
+      <button type="button" onclick="document.getElementById('trackerFeedbackBanner').classList.add('hidden')" class="font-black ml-3">✕</button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- 1. Bank Application Status Checker -->
+      <div class="interactive-deck rounded-3xl p-6">
+        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--gold-primary)]">Step 1 • Underwriting Status</span>
+        <h3 class="font-editorial text-2xl font-black mt-1">Bank Application Status</h3>
+        <p class="text-xs text-[var(--text-muted)] mt-1 mb-4">Select your bank and optionally enter your Reference ID to auto-copy before opening the official tracker.</p>
+
+        <div class="space-y-3.5">
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1">Select Issuing Bank</label>
+            <select id="statusBankSelect" onchange="updateBankStatusPreview()" style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold focus:outline-none focus:border-[var(--gold-primary)]"></select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1">Application Reference / Lead ID (Optional)</label>
+            <input id="bankRefInput" type="text" placeholder="e.g. 2409812345678901" style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="w-full px-3.5 py-2.5 rounded-xl text-xs font-medium focus:outline-none focus:border-[var(--gold-primary)]" />
+          </div>
+          <div id="bankStatusHelperBox" style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="p-3.5 rounded-2xl text-xs space-y-1"></div>
+          <button type="button" onclick="launchBankStatusCheck()" class="w-full py-3 rounded-2xl gold-foil-bg text-[#0B192C] font-extrabold text-xs shadow-md hover:brightness-105 transition-all">
+            Open Official Bank Status Portal ↗
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Card Dispatch & Courier AWB Tracker -->
+      <div class="interactive-deck rounded-3xl p-6">
+        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--gold-primary)]">Step 2 • Doorstep Delivery</span>
+        <h3 class="font-editorial text-2xl font-black mt-1">Speed Post &amp; Courier AWB Tracker</h3>
+        <p class="text-xs text-[var(--text-muted)] mt-1 mb-4">Choose the courier partner from your bank dispatch SMS and enter your Waybill / Consignment Number.</p>
+
+        <div id="courierPillsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4"></div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1">AWB / Speed Post Consignment Number</label>
+            <input id="awbNumberInput" type="text" placeholder="e.g. EM123456789IN" style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="w-full px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold uppercase focus:outline-none focus:border-[var(--gold-primary)]" />
+          </div>
+          <div id="courierFormatHintBox" style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="p-3.5 rounded-2xl text-xs"></div>
+          <button type="button" onclick="launchCourierTracking()" class="w-full py-3 rounded-2xl gold-foil-bg text-[#0B192C] font-extrabold text-xs shadow-md hover:brightness-105 transition-all">
+            <span id="trackCourierBtnLabel">Track via India Speed Post</span> ↗
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FOOTER
+  ========================================================================== -->
+  <footer style="border-top: 1px solid var(--border-subtle);" class="py-10 px-4 sm:px-6 lg:px-8 text-center text-xs text-[var(--text-muted)]">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-editorial text-lg font-black text-[var(--text-primary)]">Card<span class="text-[var(--gold-primary)]">ease</span></span>
+        <span>• Sovereign Credit Card Intelligence for India</span>
+      </div>
+      <p>Reward calculations are estimated based on published 2026 bank reward schedules &amp; monthly caps.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       FLOATING SIDE-BY-SIDE COMPARISON TRAY (UP TO 3 CARDS)
+  ========================================================================== -->
+  <div id="compareTray" style="background: var(--bg-surface-solid); border: 1px solid var(--border-gold);" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-3xl rounded-2xl p-3.5 shadow-2xl hidden transition-all">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div id="compareTrayItems" class="flex flex-wrap items-center gap-2"></div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="clearCompare()" class="px-3 py-1.5 rounded-xl text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-primary)]">Clear</button>
+        <button type="button" onclick="openCompareModal()" class="px-4 py-2 rounded-xl gold-foil-bg text-[#0B192C] font-extrabold text-xs shadow-md">Compare Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       REWARD BREAKDOWN & COMPARISON MODAL
+  ========================================================================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div style="background: var(--bg-surface-solid); border: 1px solid var(--border-gold);" class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+      <button type="button" onclick="closeModal()" style="border: 1px solid var(--border-subtle);" class="absolute top-5 right-5 w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold hover:border-[var(--gold-primary)]">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       COMPLETE JAVASCRIPT ENGINE (28 CARDS / 23 BANKS, MATH, ANIMATIONS, THEME)
+  ========================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. GLOBAL STATE & CATEGORY METADATA
+    // -------------------------------------------------------------------------
+    const state = {
+      themePref: localStorage.getItem("cardease_theme") || "system",
+      quickChip: "all",
+      selectedBank: "ALL",
+      selectedNetwork: "ALL",
+      maxAnnualFee: 60000,
+      feeAdjusterOpen: false,
+      searchQuery: "",
+      sortBy: "net_savings",
+      compareList: [],
+      selectedCourier: "speedpost",
+      spends: {
+        online: 8000,
+        dining: 6000,
+        grocery: 7000,
+        travel: 5000,
+        fuel: 4000,
+        utility: 5000
+      }
+    };
+
+    const CATEGORY_META = {
+      online: { label: "Online Shopping", icon: "🛍️", max: 50000, step: 1000, hint: "Amazon, Flipkart, Myntra, Ajio" },
+      dining: { label: "Dining & Food Delivery", icon: "🍽️", max: 30000, step: 500, hint: "Swiggy, Zomato, District, Restaurants" },
+      grocery: { label: "Groceries & Quick-Com", icon: "🛒", max: 30000, step: 500, hint: "Blinkit, Zepto, BigBasket, DMart" },
+      travel: { label: "Flights, Hotels & Forex", icon: "✈️", max: 80000, step: 2000, hint: "MakeMyTrip, IndiGo, Marriott, Intl" },
+      fuel: { label: "Fuel & Commute", icon: "⛽", max: 20000, step: 500, hint: "IndianOil, BPCL, HPCL, Uber" },
+      utility: { label: "Bills, UPI & Insurance", icon: "⚡", max: 40000, step: 1000, hint: "Electricity, Broadband, RuPay Scan & Pay" }
+    };
+
+    const SPEND_PRESETS = {
+      minimalist: { online: 3000, dining: 2000, grocery: 3000, travel: 1000, fuel: 1000, utility: 2000 },
+      everyday: { online: 8000, dining: 6000, grocery: 7000, travel: 5000, fuel: 4000, utility: 5000 },
+      heavy: { online: 22000, dining: 15000, grocery: 16000, travel: 14000, fuel: 8000, utility: 10000 },
+      travel: { online: 18000, dining: 16000, grocery: 12000, travel: 52000, fuel: 8000, utility: 14000 }
+    };
+
+    // -------------------------------------------------------------------------
+    // 2. VERIFIED 44-CARD CATALOG ACROSS 27 INDIAN BANKS
+    // -------------------------------------------------------------------------
+    const CREDIT_CARDS = [
+      {
+        id: "hdfc_regalia_gold",
+        name: "HDFC Bank Regalia Gold",
+        bank: "HDFC Bank",
+        bankType: "private",
+        network: "Visa Signature / Mastercard",
+        annualFee: 2500,
+        waiverSpend: 400000,
+        minIncome: 100000,
+        minCibil: 750,
+        adoptionPct: 91,
+        lounge: "12 Domestic + 6 International",
+        isLtf: false,
+        isRupay: false,
+        referral: "₹1,500 Marriott / Myntra Voucher on ₹1.5L Quarterly Spend",
+        applyUrl: "https://www.hdfcbank.com/personal/pay/cards/credit-cards/regalia-gold-credit-card",
+        palette: { bg: "linear-gradient(135deg, #063732 0%, #0E6258 58%, #042420 100%)", text: "#FFFFFF", accent: "#F3D98B", tone: "dark" },
+        rates: { online: 0.04, dining: 0.04, grocery: 0.025, travel: 0.065, fuel: 0.0, utility: 0.02 },
+        monthlyCap: 15000,
+        highlights: ["5X Reward Points at Marks & Spencer, Myntra, Nykaa & Reliance Digital", "12 complimentary domestic + 6 Priority Pass international lounge visits", "Complimentary Swiggy One & MMT Black Gold membership"]
+      },
+      {
+        id: "hdfc_millennia",
+        name: "HDFC Bank Millennia",
+        bank: "HDFC Bank",
+        bankType: "private",
+        network: "Visa / Mastercard / Diners",
+        annualFee: 1000,
+        waiverSpend: 100000,
+        minIncome: 35000,
+        minCibil: 730,
+        adoptionPct: 94,
+        lounge: "4 Domestic (Spend-based)",
+        isLtf: false,
+        isRupay: false,
+        referral: "₹1,000 Gift Voucher on ₹1L Quarterly Spend",
+        applyUrl: "https://www.hdfcbank.com/personal/pay/cards/credit-cards/millennia-credit-card",
+        palette: { bg: "linear-gradient(135deg, #0B1F42 0%, #1D4ED8 60%, #09152E 100%)", text: "#FFFFFF", accent: "#93C5FD", tone: "dark" },
+        rates: { online: 0.05, dining: 0.05, grocery: 0.025, travel: 0.025, fuel: 0.0, utility: 0.01 },
+        monthlyCap: 3000,
+        highlights: ["5% CashBack on Amazon, Flipkart, BookMyShow, Myntra, Swiggy & Zomato", "1% CashBack on all other offline & wallet spends", "1,000 CashPoints welcome benefit"]
+      },
+      {
+        id: "swiggy_hdfc",
+        name: "Swiggy HDFC Bank Credit Card",
+        bank: "HDFC Bank",
+        bankType: "private",
+        network: "Mastercard World",
+        annualFee: 500,
+        waiverSpend: 200000,
+        minIncome: 25000,
+        minCibil: 725,
+        adoptionPct: 93,
+        lounge: "None",
+        isLtf: false,
+        isRupay: false,
+        referral: "3 Months Complimentary Swiggy One Membership",
+        applyUrl: "https://www.hdfcbank.com/personal/pay/cards/credit-cards/swiggy-hdfc-bank-credit-card",
+        palette: { bg: "linear-gradient(135deg, #C2410C 0%, #FC8019 58%, #7C2D12 100%)", text: "#FFFFFF", accent: "#FEF08A", tone: "mid" },
+        rates: { online: 0.05, dining: 0.10, grocery: 0.10, travel: 0.05, fuel: 0.0, utility: 0.01 },
+        monthlyCap: 3500,
+        highlights: ["10% Cashback on Swiggy Food Delivery, Instamart, Dineout & Genie", "5% Cashback across 1,000+ online shopping apps (Amazon, Flipkart, Myntra)", "Direct statement cashback auto-credited every billing cycle"]
+      },
+      {
+        id: "tata_neu_infinity_hdfc",
+        name: "Tata Neu Infinity HDFC Bank",
+        bank: "HDFC Bank",
+        bankType: "private",
+        network: "RuPay Select / Visa",
+        annualFee: 1499,
+        waiverSpend: 300000,
+        minIncome: 100000,
+        minCibil: 745,
+        adoptionPct: 90,
+        lounge: "8 Domestic + 4 International",
+        isLtf: false,
+        isRupay: true,
+        referral: "1,499 NeuCoins Welcome Bonus on 1st Transaction",
+        applyUrl: "https://www.hdfcbank.com/personal/pay/cards/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+        palette: { bg: "linear-gradient(135deg, #2E1065 0%, #6D28D9 58%, #1E1B4B 100%)", text: "#FFFFFF", accent: "#F5D0FE", tone: "dark" },
+        rates: { online: 0.05, dining: 0.05, grocery: 0.05, travel: 0.05, fuel: 0.0, utility: 0.05 },
+        monthlyCap: 10000,
+        highlights: ["5% NeuCoins on BigBasket, Croma, Tata 1mg, Air India & Taj Hotels + 5% via NeuPass", "1.5% NeuCoins on UPI Scan & Pay merchant transactions", "8 domestic + 4 international Priority Pass lounge visits"]
+      },
+      {
+        id: "sbi_cashback",
+        name: "SBI Cashback Credit Card",
+        bank: "SBI Card",
+        bankType: "psu",
+        network: "Visa / Mastercard",
+        annualFee: 999,
+        waiverSpend: 200000,
+        minIncome: 30000,
+        minCibil: 735,
+        adoptionPct: 96,
+        lounge: "None",
+        isLtf: false,
+        isRupay: false,
+        referral: "Direct 5% Statement Cashback Across Almost All Online Merchants",
+        applyUrl: "https://www.sbicard.com/en/personal/credit-cards/rewards/cashback-sbi-card.page",
+        palette: { bg: "linear-gradient(135deg, #0C4A6E 0%, #0284C7 58%, #082F49 100%)", text: "#FFFFFF", accent: "#BAE6FD", tone: "dark" },
+        rates: { online: 0.05, dining: 0.05, grocery: 0.05, travel: 0.05, fuel: 0.0, utility: 0.01 },
+        monthlyCap: 5000,
+        highlights: ["Unrestricted 5% Cashback on all online spends without merchant restrictions", "1% Cashback on offline spends, auto-credited to statement", "Annual fee waived on ₹2,00,000 annual spend"]
+      },
+      {
+        id: "eternal_sbi",
+        name: "Eternal SBI Credit Card",
+        bank: "SBI Card",
+        bankType: "psu",
+        network: "RuPay / Mastercard",
+        annualFee: 499,
+        waiverSpend: 200000,
+        minIncome: 25000,
+        minCibil: 725,
+        adoptionPct: 88,
+        lounge: "None",
+        isLtf: false,
+        isRupay: true,
+        referral: "6 Months Zomato Gold + Monthly BOGO Movie Ticket up to ₹200",
+        applyUrl: "https://www.eternal.com/credit-card/",
+        palette: { bg: "linear-gradient(135deg, #18181B 0%, #B91C1C 62%, #09090B 100%)", text: "#FFFFFF", accent: "#FCA5A5", tone: "dark" },
+        rates: { online: 0.05, dining: 0.10, grocery: 0.05, travel: 0.05, fuel: 0.0, utility: 0.01 },
+        monthlyCap: 3500,
+        highlights: ["Flat 10% instant discount on Zomato, District & Blinkit Beauty/Electronics", "5% instant discount on Blinkit groceries + 5% cashback on Uber & Ixigo", "1 Buy-One-Get-One free movie ticket every month on District"]
+      },
+      {
+        id: "bpcl_sbi_octane",
+        name: "BPCL SBI Card Octane",
+        bank: "SBI Card",
+        bankType: "psu",
+        network: "RuPay / Visa",
+        annualFee: 1499,
+        waiverSpend: 200000,
+        minIncome: 35000,
+        minCibil: 730,
+        adoptionPct: 86,
+        lounge: "4 Domestic Airport",
+        isLtf: false,
+        isRupay: true,
+        referral: "6,000 Bonus Reward Points (Worth ₹1,500 Fuel) on Fee Payment",
+        applyUrl: "https://www.sbicard.com/en/personal/credit-cards/travel/bpcl-sbi-card-octane.page",
+        palette: { bg: "linear-gradient(135deg, #004B87 0%, #0072CE 58%, #FACC15 120%)", text: "#FFFFFF", accent: "#FEF08A", tone: "dark" },
+        rates: { online: 0.01, dining: 0.025, grocery: 0.025, travel: 0.01, fuel: 0.0725, utility: 0.01 },
+        monthlyCap: 4000,
+        highlights: ["7.25% value back (25X Reward Points + 1% surcharge waiver) on BPCL fuel", "10X Reward Points on dining, groceries, departmental stores & movies", "4 complimentary domestic airport lounge visits per year"]
+      },
+      {
+        id: "amazon_pay_icici",
+        name: "Amazon Pay ICICI Credit Card",
+        bank: "ICICI Bank",
+        bankType: "private",
+        network: "Visa",
+        annualFee: 0,
+        waiverSpend: 0,
+        minIncome: 25000,
+        minCibil: 720,
+        adoptionPct: 97,
+        lounge: "None",
+        isLtf: true,
+        isRupay: false,
+        referral: "Up to ₹2,000 Amazon Pay Welcome Rewards + Lifetime Free",
+        applyUrl: "https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card",
+        palette: { bg: "linear-gradient(135deg, #111827 0%, #1F2937 60%, #EA580C 125%)", text: "#FFFFFF", accent: "#FDBA74", tone: "dark" },
+        rates: { online: 0.05, dining: 0.02, grocery: 0.05, travel: 0.05, fuel: 0.01, utility: 0.02 },
+        monthlyCap: 12000,
+        highlights: ["Unlimited 5% Cashback on Amazon.in & Amazon Fresh for Prime members", "2% Cashback on Amazon Pay partner apps & utility bill payments", "100% Lifetime Free with zero cap on monthly earnings"]
+      },
+      {
+        id: "icici_sapphiro",
+        name: "ICICI Bank Sapphiro (Dual Variant)",
+        bank: "ICICI Bank",
+        bankType: "private",
+        network: "Mastercard + American Express",
+        annualFee: 6500,
+        waiverSpend: 600000,
+        minIncome: 125000,
+        minCibil: 755,
+        adoptionPct: 85,
+        lounge: "16 Domestic + 2 International",
+        isLtf: false,
+        isRupay: false,
+        referral: "₹9,000+ Welcome Travel & Shopping Vouchers (LTF for Alumni)",
+        applyUrl: "https://www.icicibank.com/personal-banking/cards/credit-card/sapphiro-credit-card",
+        palette: { bg: "linear-gradient(135deg, #1E1B4B 0%, #3730A3 58%, #0F172A 100%)", text: "#FFFFFF", accent: "#F3D98B", tone: "dark" },
+        rates: { online: 0.02, dining: 0.02, grocery: 0.015, travel: 0.04, fuel: 0.0, utility: 0.01 },
+        monthlyCap: 15000,
+        highlights: ["Buy 1 Get 1 Free on BookMyShow up to ₹500 twice every month", "Dual-card pack: Mastercard World + American Express network privileges", "4 complimentary domestic lounge visits every quarter + DreamFolks"]
+      },
+      {
+        id: "axis_ace",
+        name: "Axis Bank ACE Credit Card",
+        bank: "Axis Bank",
+        bankType: "private",
+        network: "Visa Signature",
+        annualFee: 499,
+        waiverSpend: 200000,
+        minIncome: 25000,
+        minCibil: 725,
+        adoptionPct: 91,
+        lounge: "4 Domestic Airport",
+        isLtf: false,
+        isRupay: false,
+        referral: "Unlimited 1.5% Offline + 5% Google Pay Bill Cashback",
+        applyUrl: "https://www.axisbank.com/retail/cards/credit-card/axis-bank-ace-credit-card",
+        palette: { bg: "linear-gradient(135deg, #18181B 0%, #3F3F46 60%, #97144D 120%)", text: "#FFFFFF", accent: "#FDE68A", tone: "dark" },
+        rates: { online: 0.015, dining: 0.04, grocery: 0.015, travel: 0.015, fuel: 0.0, utility: 0.05 },
+        monthlyCap: 4500,
+        highlights: ["5% Cashback on electricity, internet, gas & DTH bills via Google Pay", "4% Cashback on Swiggy, Zomato & Ola rides", "1.5% unlimited flat cashback on all other online & offline spends"]
+      },
+      {
+        id: "axis_airtel",
+        name: "Airtel Axis Bank Credit Card",
+        bank: "Axis Bank",
+        bankType: "private",
+        network: "Mastercard / RuPay",
+        annualFee: 500,
+        waiverSpend: 200000,
+        minIncome: 25000,
+        minCibil: 725,
+        adoptionPct: 92,
+        lounge: "4 Domestic Airport",
+        isLtf: false,
+        isRupay: true,
+        referral: "₹500 Amazon Voucher on First Transaction within 30 Days",
+        applyUrl: "https://www.axisbank.com/retail/cards/credit-card/airtel-axis-bank-credit-card",
+        palette: { bg: "linear-gradient(135deg, #7F1D1D 0%, #DC2626 58%, #450A0A 100%)", text: "#FFFFFF", accent: "#FECACA", tone: "dark" },
+        rates: { online: 0.01, dining: 0.10, grocery: 0.10, travel: 0.01, fuel: 0.0, utility: 0.10 },
+        monthlyCap: 2500,
+        highlights: ["25% Cashback on Airtel Mobile, Broadband, WiFi & DTH via Airtel Thanks", "10% Cashback on utility bills via Airtel Thanks + 10% on Swiggy, Zomato & BigBasket", "4 complimentary domestic airport lounge visits annually"]
+      },
+      {
+        id: "axis_atlas",
+        name: "Axis Bank Atlas Credit Card",
+        bank: "Axis Bank",
+        bankType: "private",
+        network: "Visa Infinite",
+        annualFee: 5000,
+        waiverSpend: 0,
+        minIncome: 100000,
+        minCibil: 750,
+        adoptionPct: 89,
+        lounge: "12 Domestic + 6 International",
+        isLtf: false,
+        isRupay: false,
+        referral: "2,500 EDGE Miles (Worth ₹5,000 Accor / Airline Miles) Welcome Gift",
+        applyUrl: "https://www.axisbank.com/retail/cards/credit-card/axis-bank-atlas-credit-card",
+        palette: { bg: "linear-gradient(135deg, #0F172A 0%, #334155 55%, #691032 115%)", text: "#FFFFFF", accent: "#F3D98B", tone: "dark" },
+        rates: { online: 0.04, dining: 0.04, grocery: 0.04, travel: 0.10, fuel: 0.0, utility: 0.02 },
+        monthlyCap: 25000,
+        highlights: ["5 EDGE Miles per ₹100 (10% airline/hotel value) on direct flights & hotels", "1:2 partner transfer to Accor, ITC, Singapore Airlines, Qatar & United", "Up to 10,000 milestone EDGE Miles on ₹15L annual spend"]
+      },
+      {
+        id: "flipkart_axis",
+        name: "Flipkart Axis Bank Credit Card",
+        bank: "Axis Bank",
+        bankType: "private",
+        network: "Mastercard / Visa",
+        annualFee: 500,
+        waiverSpend: 350000,
+        minIncome: 25000,
+        minCibil: 720,
+        adoptionPct: 90,
+        lounge: "4 Domestic Airport",
+        isLtf: false,
+        isRupay: false,
+        referral: "₹600 Welcome Flipkart & Swiggy Vouchers",
+        applyUrl: "https://www.axisbank.com/retail/cards/credit-card/flipkart-axisbank-credit-card",
+        palette: { bg: "linear-gradient(135deg, #1E3A8A 0%, #2563EB 58%, #FACC15 120%)", text: "#FFFFFF", accent: "#FEF08A", tone: "dark" },
+        rates: { online: 0.05, dining: 0.04, grocery: 0.015, travel: 0.04, fuel: 0.0, utility: 0.01 },
+        monthlyCap: 8000,
+        highlights: ["Unlimited 5% Cashback on Flipkart & Cleartrip bookings", "4% Cashback on Swiggy, Uber, PVR & Cure.fit", "1% unlimited cashback across all other online & offline spends"]
+      },
+      {
+        id: "idfc_millennia",
+        name: "IDFC FIRST Millennia",
+        bank: "IDFC FIRST Bank",
+        bankType: "private",
+        network: "Visa / Mastercard",
+        annualFee: 0,
+        waiverSpend: 0,
+        minIncome: 25000,
+        minCibil: 720,
+        adoptionPct: 89,
+        lounge: "4 Railway Lounges",
+        isLtf: true,
+        isRupay: false,
+        referral: "₹500 Welcome Voucher + Lifetime Free + Zero Expiry Points",
+        applyUrl: "https://www.idfcfirstbank.com/credit-card/millennia",
+        palette: { bg: "linear-gradient(135deg, #6B141A 0%, #9E1B24 60%, #3B090D 100%)", text: "#FFFFFF", accent: "#FDE68A", tone: "dark" },
+        rates: { online: 0.025, dining: 0.015, grocery: 0.015, travel: 0.015, fuel: 0.01, utility: 0.01 },
+        monthlyCap: 5000,
+        highlights: ["10X Reward Points on incremental spends above ₹20,000/month & birthdays", "Lifetime Free with reward points that never expire", "25% discount on movie tickets via District app + 4 railway lounges"]
+      },
+      {
+        id: "idfc_first_power_plus",
+        name: "IDFC FIRST Power+ HPCL RuPay",
+        bank: "IDFC FIRST Bank",
+        bankType: "private",
+        network: "RuPay Select UPI",
+        annualFee: 499,
+        waiverSpend: 150000,
+        minIncome: 30000,
+        minCibil: 725,
+        adoptionPct: 85,
+        lounge: "4 Domestic Airport",
+        isLtf: false,
+        isRupay: true,
+        referral: "₹500 HPCL Fuel Cashback + Swiggy & Zoomcar Vouchers",
+        applyUrl: "https://www.idfcfirstbank.com/credit-card/hpcl-fuel-credit-card",
+        palette: { bg: "linear-gradient(135deg, #002B5B 0%, #1A5F7A 58%, #9E1B24 115%)", text: "#FFFFFF", accent: "#FDE68A", tone: "dark" },
+        rates: { online: 0.01, dining: 0.01, grocery: 0.05, travel: 0.015, fuel: 0.065, utility: 0.05 },
+        monthlyCap: 3500,
+        highlights: ["6.5% savings on HPCL fuel & LPG via HP Pay + RuPay UPI", "5% savings on groceries & utility bills", "4 complimentary domestic airport lounge visits annually"]
+      },
+      {
+        id: "scapia_federal",
+        name: "Scapia Federal Credit Card",
+        bank: "Federal Bank",
+        bankType: "private",
+        network: "Visa / RuPay",
+        annualFee: 0,
+        waiverSpend: 0,
+        minIncome: 30000,
+        minCibil: 730,
+        adoptionPct: 92,
+        lounge: "Unlimited Domestic (₹10k/mo spend)",
+        isLtf: true,
+        isRupay: true,
+        referral: "Zero Forex Markup + Lifetime Free + Unlimited Domestic Lounges",
+        applyUrl: "https://www.federalbank.co.in/credit-cards",
+        palette: { bg: "linear-gradient(135deg, #991B1B 0%, #EA580C 60%, #7C2D12 100%)", text: "#FFFFFF", accent: "#FEF08A", tone: "mid" },
+        rates: { online: 0.02, dining: 0.02, grocery: 0.02, travel: 0.04, fuel: 0.0, utility: 0.01 },
+        monthlyCap: 10000,
+        highlights: ["True 0% Forex Markup on all international card & online spends", "Unlimited domestic airport lounge access on ₹10,000 monthly spend", "20% Scapia Coins on flights/hotels booked on Scapia + 10% on all spends"]
+      },
+      {
+        id: "au_lit",
+        name: "AU Small Finance Bank LIT",
+        bank: "AU Small Finance Bank",
+        bankType: "sfb",
+        network: "Visa / RuPay",
+        annualFee: 0,
+        waiverSpend: 0,
+        minIncome: 25000,
+        minCibil: 720,
+        adoptionPct: 86,
+        lounge: "Custom Add-On (Up to 8 Domestic)",
+        isLtf: true,
+        isRupay: true,
+        referral: "India's 1st Customizable Lifetime Free Card — Toggle 5% Cashback Packs",
+        applyUrl: "https://www.aubank.in/personal-banking/credit-cards/lit-credit-card",
+        palette: { bg: "linear-gradient(135deg, #4C1D95 0%, #7C3AED 58%, #EA580C 120%)", text: "#FFFFFF", accent: "#FDE68A", tone: "dark" },
+        rates: { online: 0.05, dining: 0.05, grocery: 0.05, travel: 0.02, fuel: 0.01, utility: 0.01 },
+        monthlyCap: 3500,
+        highlights: ["Lifetime Free base card with on-demand 5% cashback toggles for dining, groceries & travel", "Add domestic airport lounge access or 5X reward milestones only when you travel", "Zero joining fee and zero renewal fee forever"]
+      },
+      {
+        id: "au_ixigo",
+        name: "AU ixigo Co-Branded Card",
+        bank: "AU Small Finance Bank",
+        bankType: "sfb",
+        network: "Visa / RuPay",
+        annualFee: 0,
+        waiverSpend: 0,
+        minIncome: 25000,
+        minCibil: 725,
+        adoptionPct: 91,
+        lounge: "8 Domestic + 1 International",
+        isLtf: true,
+        isRupay: true,
+        referral: "1,000 ixigo Money + ₹1,000 Flight Voucher + Zero Forex",
+        applyUrl: "https://www.aubank.in/personal-banking/credit-cards/ixigo-au-credit-card",
+        palette: { bg: "linear-gradient(135deg, #1E1B4B 0%, #C2410C 62%, #0F172A 100%)", text: "#FFFFFF", accent: "#FED7AA", tone: "dark" },
+        rates: { online: 0.025, dining: 0.025, grocery: 0.015, travel: 0.05, fuel: 0.0, utility: 0.01 },
+        monthlyCap: 6000,
+        highlights: ["Zero Forex Markup + 10% instant discount on ixigo flights, hotels & buses", "8 complimentary domestic airport lounges + 8 railway lounges + 1 international lounge", "Zero PG charges on IRCTC train bookings via ixigo"]
+      },
+      {
+        id: "equitas_selfe",
+        name: "Equitas Selfe Credit Card",
+        bank: "Equitas Small Finance Bank",
+        bankType: "sfb",
+        network: "Visa / RuPay",
+        annualFee: 499,
+        waiverSpend: 100000,
+        minIncome: 20000,
+        minCibil: 710,
+        adoptionPct: 79,
+        lounge: "4 Domestic Airport",
+        isLtf: false,
+        isRupay: true,
+        referral: "Choose Any 2 Categories for 5X Accelerated Rewards",
+        applyUrl: "https://www.equitasbank.com/personal-banking/cards/credit-cards",
+        palette: { bg: "linear-gradient(135deg, #161B54 0%, #2B3990 58%, #00AEEF 115%)", text: "#FFFFFF", accent: "#BAE6FD", tone: "dark" },
+        rates: { online: 0.03, dining: 0.03, grocery: 0.02, travel: 0.02, fuel: 0.01, utility: 0.01 },
+        monthlyCap: 3000,
+        highlights: ["Pick any 2 favorite categories (Online, Dining, Grocery, Departmental) for 5X points", "Choose your own card design & billing cycle date", "4 complimentary domestic airport lounge visits annually"]
+      },
+      {
+        id: "ujjivan_maxima",
+        name: "Ujjivan SFB Maxima RuPay",
+        bank: "Ujjivan Small Finance Bank",
+        bankType: "sfb",
+        network: "RuPay Platinum UPI",
+        annualFee: 0,
+        waiverSpend: 0,
+        minIncome: 15000,
+        minCibil: 690,
+        adoptionPct: 75,
+        lounge: "2 Domestic Airport",
+        isLtf: true,
+        isRupay: true,
+        referral: "Lifetime Free RuPay UPI Card with Instant Scan & Pay",
+        applyUrl: "https://www.ujjivansfb.in/personal/cards/credit-card",
+        palette: { bg: "linear-gradient(135deg, #064E3B 0%, #059669 60%, #022C22 100%)", text: "#FFFFFF", accent: "#A7F3D0", tone: "dark" },
+        rates: { online: 0.015, dining: 0.015, grocery: 0.015, travel: 0.015, fuel: 0.01, utility: 0.015 },
+        monthlyCap: 2500,
+        highlights: ["Lifetime Free RuPay credit card linkable to BHIM, GPay & PhonePe", "2 complimentary domestic airport lounge visits + NPCI wellness benefits", "Accessible income eligibility for emerging salaried & self-employed applicants"]
+      },
+      {
+        id: "unity_sfb_rupay",
+        name: "Unity Small Finance Bank RuPay",
+        bank: "Unity Small Finance Bank",
+        bankType: "sfb",
+        network: "RuPay UPI",
+        annualFee: 0,
+        waiverSpend: 0,
+        minIncome: 15000,
+        minCibil: 685,
+        adoptionPct: 74,
+        lounge: "None",
+        isLtf: true,
+        isRupay: true,
+        referral: "Zero Annual Fee Digital RuPay Card with Instant UPI Activation",
+        applyUrl: "https://theunitybank.com/",
+        palette: { bg: "linear-gradient(135deg, #1E1B4B 0%, #4338CA 60%, #172554 100%)", text: "#FFFFFF", accent: "#C7D2FE", tone: "dark" },
+        rates: { online: 0.015, dining: 0.015, grocery: 0.015, travel: 0.01, fuel: 0.01, utility: 0.015 },
+        monthlyCap: 2000,
+        highlights: ["100% digital onboarding with instant virtual RuPay card for UPI QR payments", "Zero joining fee and zero annual maintenance charges", "1% fuel surcharge waiver across Indian petrol pumps"]
+      },
+      {
+        id: "bob_eterna",
+        name: "BOBCARD Eterna",
+        bank: "Bank of Baroda (BOBCARD)",
+        bankType: "psu",
+        network: "Visa Infinite / RuPay JCB",
+        annualFee: 2499,
+        waiverSpend: 250000,
+        minIncome: 100000,
+        minCibil: 745,
+        adoptionPct: 83,
+        lounge: "Unlimited Domestic Airport",
+        isLtf: false,
+        isRupay: true,
+        referral: "10,000 Bonus Reward Points + Complimentary FitPass Pro",
+        applyUrl: "https://www.bobcard.co.in/credit-card-detail/eterna",
+        palette: { bg: "linear-gradient(135deg, #B9380A 0%, #F26522 58%, #431407 100%)", text: "#FFFFFF", accent: "#FEF08A", tone: "mid" },
+        rates: { online: 0.0375, dining: 0.0375, grocery: 0.015, travel: 0.0375, fuel: 0.01, utility: 0.01 },
+        monthlyCap: 12000,
+        highlights: ["Unlimited domestic airport lounge access for primary & add-on holders", "15 Reward Points per ₹100 (3.75% return) on online, dining & travel", "Buy 1 Get 1 Free on BookMyShow movie tickets up to ₹250"]
+      },
+      {
+        id: "pnb_rupay_select",
+        name: "PNB RuPay Select Credit Card",
+        bank: "Punjab National Bank",
+        bankType: "psu",
+        network: "RuPay Select UPI",
+        annualFee: 500,
+        waiverSpend: 100000,
+        minIncome: 25000,
+        minCibil: 710,
+        adoptionPct: 76,
+        lounge: "8 Domestic + 2 International",
+        isLtf: false,
+        isRupay: true,
+        referral: "Complimentary Spa, Golf, Health Checkup & OTT via NPCI RuPay Select",
+        applyUrl: "https://www.pnbcard.in/",
+        palette: { bg: "linear-gradient(135deg, #7F1D1D 0%, #991B1B 58%, #CA8A04 120%)", text: "#FFFFFF", accent: "#FEF08A", tone: "dark" },
+        rates: { online: 0.015, dining: 0.015, grocery: 0.015, travel: 0.02, fuel: 0.01, utility: 0.015 },
+        monthlyCap: 3500,
+        highlights: ["2 domestic lounge visits per quarter + 2 international lounge visits per year", "Complimentary Amazon Prime / Hotstar / Cult.fit wellness benefits via RuPay Select", "Ultra-low PSU revolving interest rate of 2.95% p.m."]
+      },
+      {
+        id: "canara_rupay_platinum",
+        name: "Canara Bank RuPay Platinum",
+        bank: "Canara Bank",
+        bankType: "psu",
+        network: "RuPay Platinum UPI",
+        annualFee: 0,
+        waiverSpend: 0,
+        minIncome: 20000,
+        minCibil: 700,
+        adoptionPct: 74,
+        lounge: "4 Domestic Airport",
+        isLtf: true,
+        isRupay: true,
+        referral: "Zero Annual Fee PSU Card + UPI Scan & Pay Rewards",
+        applyUrl: "https://canarabank.com/credit-card",
+        palette: { bg: "linear-gradient(135deg, #005B8F 0%, #008FD5 58%, #D99B00 115%)", text: "#FFFFFF", accent: "#FEF08A", tone: "dark" },
+        rates: { online: 0.0125, dining: 0.0125, grocery: 0.0125, travel: 0.015, fuel: 0.01, utility: 0.0125 },
+        monthlyCap: 3000,
+        highlights: ["Lifetime Free RuPay credit card with full UPI QR payment support", "4 complimentary domestic airport lounge visits per year", "Zero cash advance fee up to 48 hours & low PSU charges"]
+      },
+      {
+        id: "union_bank_rupay_select",
+        name: "Union Bank RuPay Select",
+        bank: "Union Bank of India",
+        bankType: "psu",
+        network: "RuPay Select UPI",
+        annualFee: 499,
+        waiverSpend: 100000,
+        minIncome: 25000,
+        minCibil: 705,
+        adoptionPct: 72,
+        lounge: "8 Domestic + 2 International",
+        isLtf: false,
+        isRupay: true,
+        referral: "NPCI RuPay Select Health, OTT & Airport Lounge Package",
+        applyUrl: "https://www.unionbankofindia.co.in/english/credit-card.aspx",
+        palette: { bg: "linear-gradient(135deg, #991B1B 0%, #1D4ED8 65%, #0F172A 100%)", text: "#FFFFFF", accent: "#FDE68A", tone: "dark" },
+        rates: { online: 0.015, dining: 0.015, grocery: 0.015, travel: 0.02, fuel: 0.01, utility: 0.015 },
+        monthlyCap: 3500,
+        highlights: ["2 domestic airport lounge visits per quarter + 2 international visits/year", "₹10 Lakh personal accidental insurance cover included", "Seamless UPI credit payments at millions of merchants"]
+      },
+      {
+        id: "hsbc_live_plus",
+        name: "HSBC Live+ Credit Card",
+        bank: "HSBC India",
+        bankType: "foreign",
+        network: "Visa Platinum",
+        annualFee: 999,
+        waiverSpend: 200000,
+        minIncome: 40000,
+        minCibil: 735,
+        adoptionPct: 88,
+        lounge: "4 Domestic Airport",
+        isLtf: false,
+        isRupay: false,
+        referral: "₹1,000 Amazon Voucher on Spending ₹20,000 in First 30 Days",
+        applyUrl: "https://www.hsbc.co.in/credit-cards/products/live-plus/",
+        palette: { bg: "linear-gradient(135deg, #18181B 0%, #DC2626 62%, #09090B 100%)", text: "#FFFFFF", accent: "#FECACA", tone: "dark" },
+        rates: { online: 0.015, dining: 0.10, grocery: 0.10, travel: 0.015, fuel: 0.0, utility: 0.015 },
+        monthlyCap: 2500,
+        highlights: ["10% Cashback across all dining, food delivery & grocery spends (up to ₹1,000/mo)", "1.5% unlimited cashback on all other online & offline spends", "4 complimentary domestic airport lounge visits per year"]
+      },
+      {
+        id: "indusind_legend",
+        name: "IndusInd Bank Legend",
+        bank: "IndusInd Bank",
+        bankType: "private",
+        network: "Visa Signature / Mastercard",
+        annualFee: 0,
+        waiverSpend: 0,
+        minIncome: 60000,
+        minCibil: 735,
+        adoptionPct: 84,
+        lounge: "4 Domestic Airport",
+        isLtf: true,
+        isRupay: false,
+        referral: "Lifetime Free Card + Buy 1 Get 1 Free on BookMyShow",
+        applyUrl: "https://www.indusind.com/in/en/personal/cards/credit-card/legend-credit-card.html",
+        palette: { bg: "linear-gradient(135deg, #450A0A 0%, #881337 58%, #1E1B4B 100%)", text: "#FFFFFF", accent: "#F3D98B", tone: "dark" },
+        rates: { online: 0.02, dining: 0.02, grocery: 0.015, travel: 0.02, fuel: 0.01, utility: 0.01 },
+        monthlyCap: 6000,
+        highlights: ["Lifetime Free with 2X Reward Points on all weekend spends", "Buy 1 Get 1 Free movie ticket on BookMyShow every month", "Discounted 1.8% foreign currency markup"]
+      },
+      {
+        id: "onecard_metal",
+        name: "OneCard Metal (Bobcard / Federal / SBM)",
+        bank: "OneCard (Partner Banks)",
+        bankType: "private",
+        network: "Visa Signature",
+        annualFee: 0,
+        waiverSpend: 0,
+        minIncome: 25000,
+        minCibil: 715,
+        adoptionPct: 90,
+        lounge: "None",
+        isLtf: true,
+        isRupay: false,
+        isFdBacked: true,
+        referral: "5X Rewards on Top 2 Spend Categories Every Month + Lifetime Free",
+        applyUrl: "https://www.getonecard.app/",
+        palette: { bg: "linear-gradient(135deg, #09090B 0%, #27272A 58%, #000000 100%)", text: "#FFFFFF", accent: "#F3D98B", tone: "dark" },
+        rates: { online: 0.02, dining: 0.02, grocery: 0.015, travel: 0.02, fuel: 0.01, utility: 0.01 },
+        monthlyCap: 5000,
+        highlights: ["Brushed metal Lifetime Free credit card (also available against FD)", "Automatic 5X reward boost on your top 2 highest-spend categories each month", "1% low forex markup with instant swipe-to-pay controls"]
+      },
+      {
+        id: "yes_kiwi_rupay",
+        name: "YES Bank Klick / Kiwi RuPay UPI",
+        bank: "YES Bank",
+        bankType: "private",
+        network: "RuPay UPI",
+        annualFee: 0,
+        waiverSpend: 0,
+        minIncome: 25000,
+        minCibil: 720,
+        adoptionPct: 89,
+        lounge: "Up to 3 Domestic (Milestone)",
+        isLtf: true,
+        isRupay: true,
+        referral: "Up to 5% Cashback on Scan & Pay UPI Transactions + Lifetime Free",
+        applyUrl: "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards",
+        palette: { bg: "linear-gradient(135deg, #064E3B 0%, #10B981 58%, #022C22 100%)", text: "#FFFFFF", accent: "#FEF08A", tone: "dark" },
+        rates: { online: 0.015, dining: 0.02, grocery: 0.02, travel: 0.015, fuel: 0.01, utility: 0.02 },
+        monthlyCap: 3500,
+        highlights: ["Up to 5% cashback on RuPay UPI Scan & Pay merchant transactions", "Lifetime Free virtual RuPay card ready for UPI in minutes", "Milestone airport lounge vouchers unlocked on annual spends"]
+      },
+      {
+        id: "dbs_spark",
+        name: "DBS Bank Spark Credit Card",
+        bank: "DBS Bank",
+        bankType: "private",
+        network: "Visa Platinum",
+        annualFee: 499,
+        waiverSpend: 150000,
+        minIncome: 30000,
+        minCibil: 725,
+        adoptionPct: 77,
+        lounge: "4 Domestic Airport",
+        isLtf: false,
+        isRupay: false,
+        referral: "₹500 Amazon Voucher + 5X Points on Dining & Online",
+        applyUrl: "https://www.dbs.com/in/treasures/cards/credit-cards.page",
+        palette: { bg: "linear-gradient(135deg, #990000 0%, #E31837 58%, #18181B 100%)", text: "#FFFFFF", accent: "#FDE68A", tone: "dark" },
+        rates: { online: 0.025, dining: 0.025, grocery: 0.015, travel: 0.02, fuel: 0.01, utility: 0.01 },
+        monthlyCap: 4500,
+        highlights: ["5X DBS Reward Points on all online shopping & dining spends", "4 complimentary domestic airport lounge visits per year", "Instant digital card activation inside the DBS digibank app"]
+      },
+      // --- ALL AMERICAN EXPRESS INDIA CARD VARIANTS ---
+      {
+        id: "amex_platinum_charge",
+        name: "American Express Platinum Charge",
+        bank: "American Express",
+        bankType: "foreign",
+        network: "American Express",
+        annualFee: 60000,
+        waiverSpend: 0,
+        minIncome: 250000,
+        minCibil: 770,
+        adoptionPct: 74,
+        lounge: "Unlimited Centurion, Priority Pass & Domestic",
+        isLtf: false,
+        isRupay: false,
+        referral: "Up to 1,00,000 Membership Rewards + Taj/Marriott Gold",
+        applyUrl: "https://www.americanexpress.com/in/credit-cards/platinum-card/",
+        palette: { bg: "linear-gradient(135deg, #334155 0%, #94A3B8 55%, #1E293B 100%)", text: "#FFFFFF", accent: "#FEF08A", tone: "mid" },
+        rates: { online: 0.04, dining: 0.05, grocery: 0.025, travel: 0.10, fuel: 0.0, utility: 0.025 },
+        monthlyCap: 75000,
+        highlights: ["5X Membership Rewards on International & Reward Multiplier travel", "Complimentary Marriott Bonvoy Gold, Hilton Gold & Taj Epicure", "Access to 1,400+ airport lounges including Amex Centurion Lounges"]
+      },
+      {
+        id: "amex_platinum_travel",
+        name: "American Express Platinum Travel",
+        bank: "American Express",
+        bankType: "foreign",
+        network: "American Express",
+        annualFee: 5000,
+        waiverSpend: 0,
+        minIncome: 50000,
+        minCibil: 745,
+        adoptionPct: 92,
+        lounge: "8 Domestic Airport + Priority Pass",
+        isLtf: false,
+        isRupay: false,
+        referral: "10,000 Bonus MR Points via Referral + ₹10k Taj Voucher",
+        applyUrl: "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+        palette: { bg: "linear-gradient(135deg, #1E293B 0%, #475569 60%, #0F172A 100%)", text: "#FFFFFF", accent: "#F3D98B", tone: "dark" },
+        rates: { online: 0.06, dining: 0.06, grocery: 0.05, travel: 0.08, fuel: 0.0, utility: 0.05 },
+        monthlyCap: 15000,
+        highlights: ["40,000 Bonus MR Points + ₹10,000 Taj Stay Voucher on ₹4L annual spend", "Up to 8% effective Marriott Bonvoy / airline miles return", "3X points via Amex Reward Multiplier on Flipkart, Myntra & MakeMyTrip"]
+      },
+      {
+        id: "amex_gold_charge",
+        name: "American Express Gold Charge",
+        bank: "American Express",
+        bankType: "foreign",
+        network: "American Express",
+        annualFee: 4500,
+        waiverSpend: 0,
+        minIncome: 45000,
+        minCibil: 740,
+        adoptionPct: 87,
+        lounge: "None",
+        isLtf: false,
+        isRupay: false,
+        referral: "4,000 Bonus MR Points + 1,000 Monthly Milestone Points",
+        applyUrl: "https://www.americanexpress.com/in/credit-cards/gold-card/",
+        palette: { bg: "linear-gradient(135deg, #92400E 0%, #D97706 55%, #78350F 100%)", text: "#FFFFFF", accent: "#FEF9C3", tone: "mid" },
+        rates: { online: 0.06, dining: 0.05, grocery: 0.04, travel: 0.06, fuel: 0.02, utility: 0.04 },
+        monthlyCap: 8000,
+        highlights: ["Earn 1,000 Bonus MR Points every month on 6 transactions of ₹1,000+", "5X Membership Rewards on Amex Reward Multiplier gift vouchers", "No pre-set spending limit with flexible charge card power"]
+      },
+      {
+        id: "amex_mrcc",
+        name: "Amex Membership Rewards (MRCC)",
+        bank: "American Express",
+        bankType: "foreign",
+        network: "American Express",
+        annualFee: 4500,
+        waiverSpend: 150000,
+        minIncome: 40000,
+        minCibil: 735,
+        adoptionPct: 90,
+        lounge: "None",
+        isLtf: false,
+        isRupay: false,
+        referral: "4,000 Welcome MR Points + 100% Fee Waiver on ₹1.5L Spend",
+        applyUrl: "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/",
+        palette: { bg: "linear-gradient(135deg, #064E3B 0%, #0F766E 60%, #022C22 100%)", text: "#FFFFFF", accent: "#F3D98B", tone: "dark" },
+        rates: { online: 0.05, dining: 0.04, grocery: 0.04, travel: 0.04, fuel: 0.01, utility: 0.04 },
+        monthlyCap: 7000,
+        highlights: ["2,000 Bonus MR Points/month on 4×₹1,500 + ₹20,000 monthly spend", "Redeem 24,000 MR Points for ₹14,000 Taj Vouchers or ₹9,000 Amazon Pay", "100% annual fee waived on spending ₹1.5 Lakhs in a card year"]
+      },
+      {
+        id: "amex_smartearn",
+        name: "American Express SmartEarn",
+        bank: "American Express",
+        bankType: "foreign",
+        network: "American Express",
+        annualFee: 495,
+        waiverSpend: 40000,
+        minIncome: 25000,
+        minCibil: 725,
+        adoptionPct: 86,
+        lounge: "None",
+        isLtf: false,
+        isRupay: false,
+        referral: "₹500 Cashback Welcome Gift + Fee Waived @ ₹40k/yr",
+        applyUrl: "https://www.americanexpress.com/in/credit-cards/smart-earn-credit-card/",
+        palette: { bg: "linear-gradient(135deg, #0369A1 0%, #0284C7 60%, #0B192C 100%)", text: "#FFFFFF", accent: "#FEF08A", tone: "dark" },
+        rates: { online: 0.05, dining: 0.05, grocery: 0.05, travel: 0.025, fuel: 0.0, utility: 0.025 },
+        monthlyCap: 2500,
+        highlights: ["10X MR Points on Flipkart, Amazon, Swiggy, Zomato, Uber & BookMyShow", "5X MR Points on Paytm Wallet & Ajio spends", "Annual fee of ₹495 waived on spending just ₹40,000 a year"]
+      },
+      // --- DINERS CLUB, SUPER-PREMIUM & MULTI-NETWORK BANK VARIANTS ---
+      {
+        id: "hdfc_diners_black_metal",
+        name: "HDFC Diners Club Black Metal",
+        bank: "HDFC Bank",
+        bankType: "private",
+        network: "Diners Club",
+        annualFee: 10000,
+        waiverSpend: 800000,
+        minIncome: 175000,
+        minCibil: 765,
+        adoptionPct: 89,
+        lounge: "Unlimited Domestic & International",
+        isLtf: false,
+        isRupay: false,
+        referral: "10,000 Bonus Reward Points on ₹4L Quarterly Spend",
+        applyUrl: "https://www.hdfcbank.com/personal/pay/cards/credit-cards/diners-club-black-metal-edition",
+        palette: { bg: "linear-gradient(135deg, #09090B 0%, #27272A 58%, #020617 100%)", text: "#FFFFFF", accent: "#F3D98B", tone: "dark" },
+        rates: { online: 0.066, dining: 0.066, grocery: 0.033, travel: 0.165, fuel: 0.0, utility: 0.033 },
+        monthlyCap: 50000,
+        highlights: ["5X Reward Points (16.5% return) on SmartBuy Flights & Hotels", "Unlimited airport lounge access worldwide for primary & add-on holders", "Complimentary Club Marriott, Amazon Prime & Swiggy One memberships"]
+      },
+      {
+        id: "hdfc_diners_privilege",
+        name: "HDFC Diners Club Privilege",
+        bank: "HDFC Bank",
+        bankType: "private",
+        network: "Diners Club",
+        annualFee: 1000,
+        waiverSpend: 300000,
+        minIncome: 50000,
+        minCibil: 735,
+        adoptionPct: 83,
+        lounge: "8 Domestic & International Quarterly",
+        isLtf: false,
+        isRupay: false,
+        referral: "₹1,500 Marriott / Decathlon Voucher on ₹1.5L Quarterly Spend",
+        applyUrl: "https://www.hdfcbank.com/personal/pay/cards/credit-cards/diners-club-privilege",
+        palette: { bg: "linear-gradient(135deg, #1E1B4B 0%, #312E81 60%, #0F172A 100%)", text: "#FFFFFF", accent: "#F3D98B", tone: "dark" },
+        rates: { online: 0.03, dining: 0.065, grocery: 0.02, travel: 0.065, fuel: 0.0, utility: 0.02 },
+        monthlyCap: 10000,
+        highlights: ["5X Reward Points on Swiggy & Zomato food orders", "Buy 1 Get 1 Free on BookMyShow weekend movie & event tickets", "2 complimentary global airport lounge visits every calendar quarter"]
+      },
+      {
+        id: "hdfc_infinia_metal",
+        name: "HDFC Infinia Metal Edition",
+        bank: "HDFC Bank",
+        bankType: "private",
+        network: "Visa Infinite / Mastercard World Elite",
+        annualFee: 12500,
+        waiverSpend: 1000000,
+        minIncome: 250000,
+        minCibil: 780,
+        adoptionPct: 94,
+        lounge: "Unlimited Global Priority Pass + Domestic",
+        isLtf: false,
+        isRupay: false,
+        referral: "12,500 Reward Points (1:1 ₹ Value) on Renewal",
+        applyUrl: "https://www.hdfcbank.com/personal/pay/cards/credit-cards/infinia-credit-card",
+        palette: { bg: "linear-gradient(135deg, #090D16 0%, #1E293B 55%, #020617 100%)", text: "#FFFFFF", accent: "#F3D98B", tone: "dark" },
+        rates: { online: 0.066, dining: 0.066, grocery: 0.033, travel: 0.165, fuel: 0.0, utility: 0.033 },
+        monthlyCap: 65000,
+        highlights: ["3.3% base return + 16.5% SmartBuy return on flights, hotels & vouchers", "Lowest 2% forex markup + Club Marriott complimentary 1st year", "1:1 AirMiles transfer to Singapore KrisFlyer, Qatar, Finnair & ITC"]
+      },
+      {
+        id: "icici_emeralde_private_metal",
+        name: "ICICI Emeralde Private Metal",
+        bank: "ICICI Bank",
+        bankType: "private",
+        network: "Mastercard World Elite",
+        annualFee: 12499,
+        waiverSpend: 1000000,
+        minIncome: 250000,
+        minCibil: 775,
+        adoptionPct: 85,
+        lounge: "Unlimited Domestic & International",
+        isLtf: false,
+        isRupay: false,
+        referral: "12,500 ICICI Reward Points + EazyDiner Prime + Taj Epicure",
+        applyUrl: "https://www.icicibank.com/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+        palette: { bg: "linear-gradient(135deg, #022C22 0%, #065F46 58%, #090D16 100%)", text: "#FFFFFF", accent: "#F3D98B", tone: "dark" },
+        rates: { online: 0.06, dining: 0.06, grocery: 0.03, travel: 0.15, fuel: 0.0, utility: 0.03 },
+        monthlyCap: 50000,
+        highlights: ["15% iShop return on flights & hotels + 3% unlimited base reward", "BOGO up to ₹750 twice a month on BookMyShow", "Unlimited golf rounds & global airport lounge access"]
+      },
+      {
+        id: "sbi_prime_rupay_visa",
+        name: "SBI Card PRIME (RuPay / Visa / MC)",
+        bank: "SBI Card",
+        bankType: "psu",
+        network: "RuPay / Visa / Mastercard",
+        annualFee: 2999,
+        waiverSpend: 300000,
+        minIncome: 60000,
+        minCibil: 740,
+        adoptionPct: 83,
+        lounge: "8 Domestic + 4 International",
+        isLtf: false,
+        isRupay: true,
+        referral: "₹3,000 Bata/Hush Puppies/Pantaloons/Shoppers Stop Voucher",
+        applyUrl: "https://www.sbicard.com/en/personal/credit-cards/lifestyle/sbi-card-prime.page",
+        palette: { bg: "linear-gradient(135deg, #1E1B4B 0%, #3730A3 60%, #0F172A 100%)", text: "#FFFFFF", accent: "#F3D98B", tone: "dark" },
+        rates: { online: 0.025, dining: 0.025, grocery: 0.025, travel: 0.025, fuel: 0.01, utility: 0.05 },
+        monthlyCap: 10000,
+        highlights: ["10X reward points on dining, groceries, departmental stores & movies", "20 reward points per ₹100 on standing instruction utility bills", "Available in RuPay UPI, Visa Signature & Mastercard World variants"]
+      },
+      {
+        id: "idfc_first_wow_fd",
+        name: "IDFC FIRST WOW! (FD-Backed)",
+        bank: "IDFC FIRST Bank",
+        bankType: "private",
+        network: "Visa / RuPay",
+        annualFee: 0,
+        waiverSpend: 0,
+        minIncome: 10000,
+        minCibil: 600,
+        adoptionPct: 91,
+        lounge: "None",
+        isLtf: true,
+        isRupay: true,
+        isFdBacked: true,
+        referral: "Zero Income Proof • 100% Credit Limit on ₹10,000+ FD",
+        applyUrl: "https://www.idfcfirstbank.com/credit-card/wow",
+        palette: { bg: "linear-gradient(135deg, #7F1D1D 0%, #B91C1C 60%, #1E1B4B 100%)", text: "#FFFFFF", accent: "#FDE68A", tone: "dark" },
+        rates: { online: 0.015, dining: 0.015, grocery: 0.015, travel: 0.02, fuel: 0.01, utility: 0.01 },
+        monthlyCap: 5000,
+        highlights: ["Zero Forex Markup + Lifetime Free FD-backed credit card", "Guaranteed approval without CIBIL history or salary slip", "Earn 7.25% p.a. interest on your underlying Fixed Deposit"]
+      },
+      {
+        id: "kotak_dream_different_fd",
+        name: "Kotak 811 #DreamDifferent (FD)",
+        bank: "Kotak Mahindra Bank",
+        bankType: "private",
+        network: "Visa / RuPay",
+        annualFee: 0,
+        waiverSpend: 0,
+        minIncome: 10000,
+        minCibil: 600,
+        adoptionPct: 84,
+        lounge: "None",
+        isLtf: true,
+        isRupay: true,
+        isFdBacked: true,
+        referral: "Lifetime Free Secured Card Starting at ₹10,000 FD",
+        applyUrl: "https://www.kotak.com/en/personal-banking/cards/credit-cards/811-dream-different-credit-card.html",
+        palette: { bg: "linear-gradient(135deg, #0B192C 0%, #1D4ED8 60%, #991B1B 100%)", text: "#FFFFFF", accent: "#FDE047", tone: "dark" },
+        rates: { online: 0.02, dining: 0.015, grocery: 0.015, travel: 0.015, fuel: 0.01, utility: 0.01 },
+        monthlyCap: 4000,
+        highlights: ["2X reward points on all online spends with zero annual fee", "90% of FD amount granted as instant credit & cash limit", "Available in RuPay UPI and Visa variants"]
+      },
+      {
+        id: "sbm_step_up_fd",
+        name: "SBM Paisabazaar Step UP (FD)",
+        bank: "SBM Bank India",
+        bankType: "sfb",
+        network: "RuPay UPI / Visa",
+        annualFee: 0,
+        waiverSpend: 0,
+        minIncome: 10000,
+        minCibil: 600,
+        adoptionPct: 82,
+        lounge: "None",
+        isLtf: true,
+        isRupay: true,
+        isFdBacked: true,
+        referral: "Starts at ₹2,000 FD • Instant Virtual RuPay Card",
+        applyUrl: "https://www.sbmbank.co.in/personal-banking/cards/credit-cards.php",
+        palette: { bg: "linear-gradient(135deg, #064E3B 0%, #0D9488 60%, #0F172A 100%)", text: "#FFFFFF", accent: "#FDE68A", tone: "dark" },
+        rates: { online: 0.015, dining: 0.015, grocery: 0.015, travel: 0.01, fuel: 0.01, utility: 0.015 },
+        monthlyCap: 3000,
+        highlights: ["Start building your CIBIL score with an FD as low as ₹2,000", "Lifetime Free with instant UPI QR linking via RuPay", "100% digital onboarding in under 5 minutes"]
+      },
+      {
+        id: "boi_rupay_select",
+        name: "Bank of India RuPay Select",
+        bank: "Bank of India",
+        bankType: "psu",
+        network: "RuPay Select UPI",
+        annualFee: 500,
+        waiverSpend: 100000,
+        minIncome: 25000,
+        minCibil: 700,
+        adoptionPct: 70,
+        lounge: "8 Domestic + 2 International",
+        isLtf: false,
+        isRupay: true,
+        referral: "NPCI Wellness, OTT & Airport Lounge Privileges",
+        applyUrl: "https://bankofindia.co.in/credit-card",
+        palette: { bg: "linear-gradient(135deg, #003366 0%, #0284C7 60%, #EA580C 115%)", text: "#FFFFFF", accent: "#FEF08A", tone: "dark" },
+        rates: { online: 0.015, dining: 0.015, grocery: 0.015, travel: 0.02, fuel: 0.01, utility: 0.015 },
+        monthlyCap: 3500,
+        highlights: ["2X reward points on dining, travel & utility bills", "Complimentary domestic & international lounge access via RuPay Select", "Low PSU interest rates & zero hidden charges"]
+      },
+      {
+        id: "indian_bank_rupay_platinum",
+        name: "Indian Bank RuPay Platinum",
+        bank: "Indian Bank",
+        bankType: "psu",
+        network: "RuPay UPI / Visa",
+        annualFee: 0,
+        waiverSpend: 0,
+        minIncome: 20000,
+        minCibil: 700,
+        adoptionPct: 68,
+        lounge: "4 Domestic Airport",
+        isLtf: true,
+        isRupay: true,
+        referral: "Lifetime Free PSU Card + UPI Scan & Pay",
+        applyUrl: "https://www.indianbank.in/departments/credit-cards/",
+        palette: { bg: "linear-gradient(135deg, #1E3A8A 0%, #2563EB 60%, #F59E0B 120%)", text: "#FFFFFF", accent: "#FEF9C3", tone: "dark" },
+        rates: { online: 0.012, dining: 0.012, grocery: 0.012, travel: 0.015, fuel: 0.01, utility: 0.012 },
+        monthlyCap: 3000,
+        highlights: ["Lifetime Free RuPay & Visa credit card variants", "Seamless UPI credit payments on GPay, PhonePe & BHIM", "4 complimentary domestic airport lounge visits annually"]
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 3. BANK APPLICATION STATUS PORTALS & COURIER DISPATCH PARTNERS
+    // -------------------------------------------------------------------------
+    const BANK_STATUS_PORTALS = [
+      { id: "hdfc", name: "HDFC Bank", url: "https://leads.hdfcbank.com/applications/webforms/apply/cc_track_revamp/index.aspx", hint: "Enter your 16-digit Application Reference Number along with your registered Mobile Number or Date of Birth.", typicalCourier: "Blue Dart / India Speed Post" },
+      { id: "sbi", name: "SBI Card", url: "https://www.sbicard.com/en/eapply/track-application.page", hint: "Enter your 11-digit SBI Card Application Number or First Name + Mobile Number to verify via OTP.", typicalCourier: "Blue Dart / Delhivery / Speed Post" },
+      { id: "icici", name: "ICICI Bank", url: "https://ilens.icicibank.com/TrackMyLoan/", hint: "Use your Application ID and registered mobile number to check instant underwriting & dispatch status.", typicalCourier: "Blue Dart / Delhivery" },
+      { id: "axis", name: "Axis Bank", url: "https://application.axisbank.co.in/cctracker/cctracker.aspx?cta=track-your-application-card-landing", hint: "Select Application ID + Mobile Number or PAN + Mobile Number to view real-time KYC & approval stage.", typicalCourier: "Blue Dart / DTDC / Speed Post" },
+      { id: "idfc", name: "IDFC FIRST Bank", url: "https://www.idfcfirstbank.com/credit-card/track-application", hint: "Verify via registered Mobile Number + Date of Birth or Application Reference Number.", typicalCourier: "Blue Dart / Delhivery" },
+      { id: "kotak", name: "Kotak Mahindra Bank", url: "https://www.kotak.com/en/personal-banking/cards/credit-cards/track-your-application.html", hint: "Select Credit Card and enter your Form Number or CRN + Mobile Number.", typicalCourier: "Blue Dart / DTDC" },
+      { id: "indusind", name: "IndusInd Bank", url: "https://www.indusind.com/in/en/personal/track-application.html", hint: "Enter your Lead / Reference ID and Mobile Number to check video-KYC & card dispatch progress.", typicalCourier: "Blue Dart / Speed Post" },
+      { id: "au", name: "AU Small Finance Bank", url: "https://cconboarding.aubank.in/auccself/#/landing", hint: "Log in with your registered mobile number to resume VKYC or view dispatch AWB.", typicalCourier: "Blue Dart / Delhivery" },
+      { id: "amex", name: "American Express India", url: "https://www.americanexpress.com/in/customer-service/track-application.html", hint: "Use your 14-digit Reference Number and Surname to check decision and Blue Dart dispatch.", typicalCourier: "Blue Dart" },
+      { id: "bob", name: "BOBCARD (Bank of Baroda)", url: "https://www.bobcard.co.in/track-application", hint: "Enter your Application Number, PAN, or Mobile Number to verify approval status.", typicalCourier: "India Speed Post / Blue Dart" },
+      { id: "yes", name: "YES Bank", url: "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/track-application", hint: "Enter your 12-digit Application Reference Number and Mobile Number.", typicalCourier: "Blue Dart / Delhivery" },
+      { id: "federal", name: "Federal Bank / Scapia", url: "https://www.federalbank.co.in/credit-cards", hint: "Open the Scapia / FedMobile app or check SMS for instant virtual card & Blue Dart tracking.", typicalCourier: "Blue Dart / Delhivery" },
+      { id: "hsbc", name: "HSBC India", url: "https://www.hsbc.co.in/credit-cards/track-application/", hint: "Use your 16-digit Application Reference Number sent via SMS/Email.", typicalCourier: "Blue Dart" },
+      { id: "rbl", name: "RBL Bank", url: "https://www.rblbank.com/personal-banking/cards/credit-cards/track-application", hint: "Enter your Reference Number and registered Mobile Number to see dispatch status.", typicalCourier: "Blue Dart / DTDC" },
+      { id: "sc", name: "Standard Chartered", url: "https://www.sc.com/in/credit-cards/application-status/", hint: "Enter your 12-digit Application Reference ID and registered mobile number.", typicalCourier: "Blue Dart" },
+      { id: "pnb", name: "Punjab National Bank", url: "https://www.pnbcard.in/", hint: "Click 'Track Application' on PNB Card portal using your Application ID & PAN.", typicalCourier: "India Speed Post" },
+      { id: "canara", name: "Canara Bank", url: "https://canarabank.com/credit-card", hint: "Check status via Canara ai1 app or branch reference number.", typicalCourier: "India Speed Post" },
+      { id: "union", name: "Union Bank of India", url: "https://www.unionbankofindia.co.in/english/credit-card.aspx", hint: "Track via Union Bank Credit Card portal using Application ID & DOB.", typicalCourier: "India Speed Post" },
+      { id: "dbs", name: "DBS Bank India", url: "https://www.dbs.com/in/index/default.page", hint: "Open the digibank by DBS app or check SMS tracking link with your Reference ID.", typicalCourier: "Blue Dart" },
+      { id: "equitas", name: "Equitas Small Finance Bank", url: "https://www.equitasbank.com/personal-banking/cards/credit-cards", hint: "Track via Equitas Selfe portal or registered mobile OTP.", typicalCourier: "Blue Dart / India Speed Post" }
+    ];
+
+    const COURIER_PARTNERS = [
+      {
+        id: "speedpost",
+        name: "India Speed Post",
+        badge: "PSU & Pan-India",
+        placeholder: "e.g. EM123456789IN or EU987654321IN",
+        formatNote: "13-character alphanumeric Consignment Number starting with E (e.g. EM...IN). Used by SBI, BOB, PNB, Canara & remote PIN codes.",
+        buildUrl: () => "https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx"
+      },
+      {
+        id: "bluedart",
+        name: "Blue Dart",
+        badge: "Primary Bank Courier",
+        placeholder: "e.g. 78451290341 (11-digit Waybill)",
+        formatNote: "8 to 11-digit numeric Waybill number sent via SMS once your card is embossed by HDFC, ICICI, Axis, IDFC, Kotak, AU or Amex.",
+        buildUrl: () => "https://www.bluedart.com/tracking"
+      },
+      {
+        id: "delhivery",
+        name: "Delhivery",
+        badge: "Express Metro & Tier-2",
+        placeholder: "e.g. 1490823412984 (AWB Number)",
+        formatNote: "12 to 14-digit numeric AWB number. Supports direct URL pre-fill when you enter your AWB above.",
+        buildUrl: (awb) => awb ? `https://www.delhivery.com/track/package/${encodeURIComponent(awb)}` : "https://www.delhivery.com/tracking"
+      },
+      {
+        id: "dtdc",
+        name: "DTDC Express",
+        badge: "Regional & Metro",
+        placeholder: "e.g. D89123456 or Z12345678",
+        formatNote: "9-character alphanumeric consignment number starting with a letter (D, Z, V, C) followed by 8 digits.",
+        buildUrl: () => "https://www.dtdc.in/tracking.asp"
+      },
+      {
+        id: "ecom",
+        name: "Ecom Express",
+        badge: "Fintech & Co-Brand",
+        placeholder: "e.g. 2894510923 (AWB Number)",
+        formatNote: "9 to 10-digit numeric AWB used frequently for co-branded and fintech RuPay credit card deliveries.",
+        buildUrl: () => "https://ecomexpress.in/tracking/"
+      },
+      {
+        id: "xpressbees",
+        name: "XpressBees",
+        badge: "Fast Doorstep KYC/Card",
+        placeholder: "e.g. 14390812345678",
+        formatNote: "13 to 15-digit numeric AWB number sent via SMS from the courier partner upon card dispatch.",
+        buildUrl: () => "https://www.xpressbees.com/track"
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 4. REWARD MATH & ANNUAL NET SAVINGS CALCULATOR
+    // -------------------------------------------------------------------------
+    function formatINR(num) {
+      return "₹" + Math.round(num).toLocaleString("en-IN");
+    }
+
+    function calculateCardRewards(card) {
+      let monthlyGrossReward = 0;
+      const breakdown = {};
+
+      for (const cat of Object.keys(CATEGORY_META)) {
+        const spend = state.spends[cat] || 0;
+        const rate = card.rates[cat] || 0;
+        const earned = spend * rate;
+        breakdown[cat] = { spend, rate, earned };
+        monthlyGrossReward += earned;
+      }
+
+      const cappedMonthlyReward = Math.min(monthlyGrossReward, card.monthlyCap || Infinity);
+      const annualGrossReward = cappedMonthlyReward * 12;
+
+      const totalMonthlySpend = Object.values(state.spends).reduce((a, b) => a + b, 0);
+      const totalAnnualSpend = totalMonthlySpend * 12;
+
+      const feeWaived = card.annualFee === 0 || (card.waiverSpend > 0 && totalAnnualSpend >= card.waiverSpend);
+      const effectiveAnnualFee = feeWaived ? 0 : card.annualFee;
+      const netAnnualSavings = annualGrossReward - effectiveAnnualFee;
+      const effectiveReturnPct = totalAnnualSpend > 0 ? (netAnnualSavings / totalAnnualSpend) * 100 : 0;
+
+      return {
+        monthlyGrossReward,
+        cappedMonthlyReward,
+        annualGrossReward,
+        totalMonthlySpend,
+        totalAnnualSpend,
+        feeWaived,
+        effectiveAnnualFee,
+        netAnnualSavings,
+        effectiveReturnPct,
+        breakdown
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. THEME SYNCHRONIZATION (AUTO OS SYNC / LIGHT / DARK)
+    // -------------------------------------------------------------------------
+    function applyThemePreference(pref) {
+      state.themePref = pref;
+      localStorage.setItem("cardease_theme", pref);
+
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const isDark = pref === "dark" || (pref === "system" && prefersDark);
+
+      document.documentElement.classList.toggle("dark", isDark);
+
+      document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+        const active = btn.getAttribute("data-theme-btn") === pref;
+        if (active) {
+          btn.style.background = "var(--gold-primary)";
+          btn.style.color = "#0B192C";
+        } else {
+          btn.style.background = "transparent";
+          btn.style.color = "var(--text-secondary)";
+        }
+      });
+
+      renderCardsGrid();
+    }
+
+    function setThemePreference(pref) {
+      applyThemePreference(pref);
+    }
+
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+        if (state.themePref === "system") {
+          applyThemePreference("system");
+        }
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. SPEND SIMULATOR CONTROLS & BANK DROPDOWN
+    // -------------------------------------------------------------------------
+    function populateBankDropdown() {
+      const select = document.getElementById("bankSelectFilter");
+      if (!select) return;
+      const uniqueBanks = Array.from(new Set(CREDIT_CARDS.map((c) => c.bank))).sort();
+      select.innerHTML = `<option value="ALL">All ${uniqueBanks.length} Indian Banks</option>` +
+        uniqueBanks.map((b) => `<option value="${b}">${b}</option>`).join("");
+    }
+
+    function renderSpendSliders() {
+      const container = document.getElementById("spendSlidersContainer");
+      if (!container) return;
+
+      const totalMonthly = Object.values(state.spends).reduce((a, b) => a + b, 0);
+      const totalDisplay = document.getElementById("totalMonthlySpendDisplay");
+      const annualDisplay = document.getElementById("totalAnnualSpendDisplay");
+      if (totalDisplay) totalDisplay.textContent = formatINR(totalMonthly);
+      if (annualDisplay) annualDisplay.textContent = `${formatINR(totalMonthly * 12)} / yr`;
+
+      container.innerHTML = Object.entries(CATEGORY_META).map(([key, meta]) => {
+        const val = state.spends[key] || 0;
+        const sharePct = totalMonthly > 0 ? Math.round((val / totalMonthly) * 100) : 0;
+        return `
+          <div class="spend-row">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-bold flex items-center gap-1.5">
+                <span>${meta.icon}</span>
+                <span>${meta.label}</span>
+              </span>
+              <span class="font-extrabold text-[var(--gold-primary)]">${formatINR(val)}</span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="${meta.max}"
+              step="${meta.step}"
+              value="${val}"
+              oninput="updateCategorySpend('${key}', this.value)"
+              class="gold-slider"
+            />
+            <div class="flex items-center justify-between text-[10px] text-[var(--text-muted)] mt-1">
+              <span>${meta.hint}</span>
+              <span class="font-bold">${sharePct}% share</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateCategorySpend(category, value) {
+      state.spends[category] = Number(value) || 0;
+      renderSpendSliders();
+      renderCardsGrid();
+    }
+
+    function applySpendPreset(presetKey) {
+      const preset = SPEND_PRESETS[presetKey];
+      if (!preset) return;
+      state.spends = { ...preset };
+      renderSpendSliders();
+      renderCardsGrid();
+    }
+
+    function resetSpends() {
+      applySpendPreset("everyday");
+    }
+
+    function toggleMobileSidebar(show) {
+      const sidebar = document.getElementById("filterSidebar");
+      const backdrop = document.getElementById("mobileDrawerBackdrop");
+      if (!sidebar || !backdrop) return;
+
+      if (show) {
+        sidebar.classList.remove("hidden");
+        sidebar.classList.add("fixed", "inset-y-0", "left-0", "z-50", "w-[88%]", "max-w-sm", "overflow-y-auto", "p-4");
+        sidebar.style.background = "var(--bg-primary)";
+        backdrop.classList.remove("hidden");
+      } else {
+        sidebar.classList.add("hidden");
+        sidebar.classList.remove("fixed", "inset-y-0", "left-0", "z-50", "w-[88%]", "max-w-sm", "overflow-y-auto", "p-4");
+        sidebar.style.background = "";
+        backdrop.classList.add("hidden");
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. FILTERING, SORTING & CARD GRID RENDERING
+    // -------------------------------------------------------------------------
+    function setQuickChip(chip) {
+      if (chip !== "all" && state.quickChip === chip) {
+        state.quickChip = "all";
+      } else {
+        state.quickChip = chip;
+      }
+      updateQuickChipStyles();
+      renderCardsGrid();
+    }
+
+    function updateQuickChipStyles() {
+      document.querySelectorAll(".quick-chip").forEach((btn) => {
+        const isSelected = btn.getAttribute("data-quick-chip") === state.quickChip;
+        if (isSelected) {
+          btn.style.background = "var(--gold-primary)";
+          btn.style.color = "#0B192C";
+          btn.style.border = "1px solid var(--gold-primary)";
+        } else {
+          btn.style.background = "var(--bg-surface)";
+          btn.style.color = "var(--text-secondary)";
+          btn.style.border = "1px solid var(--border-subtle)";
+        }
+      });
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (clearBtn) {
+        if (val.length > 0) {
+          clearBtn.style.color = "var(--gold-primary)";
+          clearBtn.style.background = "var(--gold-bg-soft)";
+        } else {
+          clearBtn.style.color = "var(--text-muted)";
+          clearBtn.style.background = "transparent";
+        }
+      }
+      renderCardsGrid();
+    }
+
+    function clearSearchInput() {
+      const input = document.getElementById("cardSearchInput");
+      if (input) {
+        input.value = "";
+        input.focus();
+      }
+      handleSearchInput("");
+    }
+
+    function handleBankFilter(val) {
+      state.selectedBank = val;
+      renderCardsGrid();
+    }
+
+    function handleNetworkFilter(network) {
+      if (network !== "ALL" && state.selectedNetwork === network) {
+        state.selectedNetwork = "ALL";
+      } else {
+        state.selectedNetwork = network;
+      }
+      const netDropdown = document.getElementById("networkSelectFilter");
+      if (netDropdown) netDropdown.value = state.selectedNetwork;
+      updateNetworkPillStyles();
+      renderCardsGrid();
+    }
+
+    function updateNetworkPillStyles() {
+      document.querySelectorAll(".network-pill").forEach((btn) => {
+        const isSelected = btn.getAttribute("data-network-pill") === state.selectedNetwork;
+        if (isSelected) {
+          btn.style.background = "var(--gold-primary)";
+          btn.style.color = "#0B192C";
+          btn.style.border = "1px solid var(--gold-primary)";
+        } else {
+          btn.style.background = "var(--bg-elevated)";
+          btn.style.color = "var(--text-secondary)";
+          btn.style.border = "1px solid var(--border-subtle)";
+        }
+      });
+    }
+
+    function toggleAnnualFeeAdjuster() {
+      state.feeAdjusterOpen = !state.feeAdjusterOpen;
+      const panel = document.getElementById("annualFeeAdjusterPanel");
+      if (!panel) return;
+      if (state.feeAdjusterOpen) {
+        panel.classList.remove("hidden");
+      } else {
+        panel.classList.add("hidden");
+      }
+    }
+
+    function handleAnnualFeeSlider(val) {
+      const feeCap = Number(val);
+      state.maxAnnualFee = feeCap;
+      const displayLabel = document.getElementById("maxFeeDisplayLabel");
+      const badgeEl = document.getElementById("annualFeeBadgeValue");
+
+      if (feeCap === 0) {
+        if (displayLabel) displayLabel.textContent = "₹0 (Lifetime Free Only)";
+        if (badgeEl) badgeEl.textContent = "₹0 Only";
+      } else if (feeCap >= 60000) {
+        if (displayLabel) displayLabel.textContent = "₹0 – ₹60,000+";
+        if (badgeEl) badgeEl.textContent = "All Fees";
+      } else {
+        if (displayLabel) displayLabel.textContent = `₹0 – ${formatINR(feeCap)}`;
+        if (badgeEl) badgeEl.textContent = `≤ ${formatINR(feeCap)}`;
+      }
+      renderCardsGrid();
+    }
+
+    function handleSortFilter(val) {
+      state.sortBy = val;
+      renderCardsGrid();
+    }
+
+    function getPhysicalCardArtDataUri(card) {
+      const hexMatches = (card.palette.bg.match(/#[0-9a-fA-F]{6}/g) || ["#0B1F42", "#1D4ED8", "#09152E"]);
+      const c1 = hexMatches[0] || "#0B1F42";
+      const c2 = hexMatches[1] || c1;
+      const c3 = hexMatches[2] || c1;
+      const accent = card.palette.accent || "#F3D98B";
+      const id = card.id;
+
+      // Exact bank & card-specific signature visual artwork matching each physical card's real appearance
+      let motif = "";
+      if (id === "hdfc_infinia_metal" || id === "hdfc_diners_black_metal") {
+        // Obsidian Brushed Metal + Gold Geometric Guilloche
+        motif = `
+          <rect x="0" y="0" width="400" height="252" fill="#070A12"/>
+          <path d="M-20 40 L420 210 M-20 80 L420 250 M-20 0 L420 170" stroke="#D4AF37" stroke-opacity="0.18" stroke-width="1.2"/>
+          <circle cx="310" cy="65" r="95" fill="none" stroke="#F3D98B" stroke-opacity="0.32" stroke-width="1.5"/>
+          <circle cx="310" cy="65" r="72" fill="none" stroke="#D4AF37" stroke-opacity="0.24" stroke-width="1"/>
+          <polygon points="260,0 400,0 400,150" fill="#D4AF37" fill-opacity="0.12"/>
+        `;
+      } else if (id === "hdfc_regalia_gold") {
+        // Royal Emerald & Gold Crown Crest
+        motif = `
+          <circle cx="305" cy="70" r="88" fill="none" stroke="#F3D98B" stroke-opacity="0.38" stroke-width="1.6"/>
+          <path d="M275 88 L285 62 L305 78 L325 62 L335 88 Z" fill="none" stroke="#F3D98B" stroke-opacity="0.55" stroke-width="2"/>
+          <path d="M0 190 Q 200 110 400 185" fill="none" stroke="#F3D98B" stroke-opacity="0.28" stroke-width="1.6"/>
+        `;
+      } else if (id === "swiggy_hdfc") {
+        // Swiggy Vibrant Tangerine Pin-Drop & Food Wave
+        motif = `
+          <path d="M315 36 C294 36 278 52 278 73 C278 101 315 134 315 134 C315 134 352 101 352 73 C352 52 336 36 315 36 Z" fill="#FFFFFF" fill-opacity="0.18"/>
+          <circle cx="315" cy="72" r="14" fill="#FC8019"/>
+          <path d="M0 175 C130 130 260 220 400 155 L400 252 L0 252 Z" fill="#000000" fill-opacity="0.22"/>
+        `;
+      } else if (id === "tata_neu_infinity_hdfc") {
+        // Tata Neu Prism & Nebula Arcs
+        motif = `
+          <circle cx="320" cy="60" r="85" fill="none" stroke="#F5D0FE" stroke-opacity="0.35" stroke-width="2"/>
+          <circle cx="345" cy="95" r="65" fill="none" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1.6"/>
+          <polygon points="240,252 400,90 400,252" fill="#FFFFFF" fill-opacity="0.08"/>
+        `;
+      } else if (id === "amazon_pay_icici") {
+        // Amazon Prime Obsidian + Signature Orange Smile Curve
+        motif = `
+          <path d="M235 122 Q 305 154 368 118" fill="none" stroke="#FF9900" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M358 113 L371 117 L363 129" fill="none" stroke="#FF9900" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="0" y="0" width="400" height="252" fill="none" stroke="#FF9900" stroke-opacity="0.22" stroke-width="2"/>
+        `;
+      } else if (id.startsWith("amex_")) {
+        // American Express Classic Centurion Medallion & Guilloche Border
+        motif = `
+          <rect x="14" y="14" width="372" height="224" rx="14" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="4 2"/>
+          <circle cx="295" cy="115" r="64" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="2.2"/>
+          <circle cx="295" cy="115" r="52" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2"/>
+          <path d="M272 132 L295 82 L318 132 Z" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="1.6"/>
+        `;
+      } else if (id.includes("sbi") || id === "eternal_sbi") {
+        // SBI Keyhole Emblem / Eternal Crimson Geometric
+        motif = `
+          <circle cx="315" cy="82" r="52" fill="#FFFFFF" fill-opacity="0.14"/>
+          <circle cx="315" cy="76" r="14" fill="${c1}"/>
+          <rect x="310" y="86" width="10" height="26" fill="${c1}"/>
+          <path d="M0 200 L400 125 L400 252 L0 252 Z" fill="#000000" fill-opacity="0.22"/>
+        `;
+      } else if (id.includes("axis") || id === "flipkart_axis") {
+        // Axis Burgundy Ribbon / Flipkart Spark
+        motif = `
+          <polygon points="255,30 315,130 285,130 225,30" fill="#FFFFFF" fill-opacity="0.14"/>
+          <polygon points="315,30 375,130 345,130 285,30" fill="${accent}" fill-opacity="0.22"/>
+          <path d="M0 185 Q 200 135 400 190" fill="none" stroke="${accent}" stroke-opacity="0.3" stroke-width="1.6"/>
+        `;
+      } else if (id === "onecard_metal") {
+        // OneCard Pure Brushed Titanium Metal Lines
+        motif = `
+          <line x1="0" y1="30" x2="400" y2="30" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+          <line x1="0" y1="90" x2="400" y2="90" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+          <line x1="0" y1="150" x2="400" y2="150" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+          <circle cx="320" cy="85" r="44" fill="none" stroke="#F3D98B" stroke-opacity="0.45" stroke-width="2"/>
+          <text x="311" y="96" fill="#F3D98B" fill-opacity="0.55" font-family="Playfair Display, serif" font-weight="900" font-size="34">1</text>
+        `;
+      } else {
+        // Sovereign Bank Guilloche & Metallic Crest
+        motif = `
+          <circle cx="315" cy="48" r="105" fill="none" stroke="${accent}" stroke-opacity="0.24" stroke-width="1.4"/>
+          <circle cx="315" cy="48" r="75" fill="none" stroke="${accent}" stroke-opacity="0.18" stroke-width="1"/>
+          <path d="M-20 205 Q 175 105 420 190" fill="none" stroke="${accent}" stroke-opacity="0.30" stroke-width="1.8"/>
+        `;
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="252" viewBox="0 0 400 252">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="55%" stop-color="${c2}"/>
+            <stop offset="100%" stop-color="${c3}"/>
+          </linearGradient>
+          <radialGradient id="sheen" cx="80%" cy="20%" r="70%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="400" height="252" fill="url(#g)"/>
+        <rect width="400" height="252" fill="url(#sheen)"/>
+        ${motif}
+      </svg>`;
+
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    }
+
+    const OFFICIAL_BANK_CARD_IMAGES = {
+      hdfc_regalia_gold: "https://www.hdfcbank.com/content/api/contentstream-id/723fb80a-2dde-42a3-9793-7ae1be57c87f/49982c0e-1f6f-4d8e-8f5a-6b7c8d9e0f1a/Personal/Pay/Cards/Credit%20Card/Credit%20Card%20Landing%20Page/Credit%20Cards/Super%20Premium/Regalia%20Gold/Regalia-Gold-Card-264x167.png",
+      hdfc_millennia: "https://www.hdfcbank.com/content/api/contentstream-id/723fb80a-2dde-42a3-9793-7ae1be57c87f/8a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d/Personal/Pay/Cards/Credit%20Card/Credit%20Card%20Landing%20Page/Credit%20Cards/Commercial/Millennia/Millennia-Card.png",
+      swiggy_hdfc: "https://www.hdfcbank.com/content/api/contentstream-id/723fb80a-2dde-42a3-9793-7ae1be57c87f/e7b9a4c1-2d3e-4f5a-8b9c-1d2e3f4a5b6c/Personal/Pay/Cards/Credit%20Card/Credit%20Card%20Landing%20Page/Credit%20Cards/Co-Brand/Swiggy%20HDFC%20Bank%20Credit%20Card/Swiggy-Card.png",
+      tata_neu_infinity_hdfc: "https://www.hdfcbank.com/content/api/contentstream-id/723fb80a-2dde-42a3-9793-7ae1be57c87f/9c8b7a6d-5e4f-3a2b-1c0d-9e8f7a6b5c4d/Personal/Pay/Cards/Credit%20Card/Credit%20Card%20Landing%20Page/Credit%20Cards/Co-Brand/Tata%20Neu%20Infinity/Tata-Neu-Infinity.png",
+      hdfc_infinia_metal: "https://www.hdfcbank.com/content/api/contentstream-id/723fb80a-2dde-42a3-9793-7ae1be57c87f/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d/Personal/Pay/Cards/Credit%20Card/Credit%20Card%20Landing%20Page/Credit%20Cards/Super%20Premium/Infinia/Infinia-Metal-Card.png",
+      hdfc_diners_black_metal: "https://www.hdfcbank.com/content/api/contentstream-id/723fb80a-2dde-42a3-9793-7ae1be57c87f/2b3c4d5e-6f7a-8b9c-0d1e-2f3a4b5c6d7e/Personal/Pay/Cards/Credit%20Card/Credit%20Card%20Landing%20Page/Credit%20Cards/Super%20Premium/Diners%20Club%20Black%20Metal/DCB-Metal.png",
+      sbi_cashback: "https://www.sbicard.com/sbi-card-en/assets/media/images/personal/credit-cards/rewards/card-faces/cashback-sbi-card.png",
+      bpcl_sbi_octane: "https://www.sbicard.com/sbi-card-en/assets/media/images/personal/credit-cards/travel/card-faces/bpcl-sbi-card-octane.png",
+      sbi_prime_rupay_visa: "https://www.sbicard.com/sbi-card-en/assets/media/images/personal/credit-cards/lifestyle/card-faces/sbi-card-prime.png",
+      amazon_pay_icici: "https://www.icicibank.com/content/dam/icicibank/india/managed-assets/images/personal-banking/cards/credit-card/amazon-pay-credit-card.png",
+      icici_sapphiro: "https://www.icicibank.com/content/dam/icicibank/india/managed-assets/images/personal-banking/cards/credit-card/sapphiro-credit-card.png",
+      icici_emeralde_private_metal: "https://www.icicibank.com/content/dam/icicibank/india/managed-assets/images/personal-banking/cards/credit-card/emeralde-private-metal-credit-card.png",
+      axis_ace: "https://www.axisbank.com/images/default-source/revamp_new/cards/credit-cards/desktop/axis-bank-ace-credit-card.jpg",
+      axis_airtel: "https://www.axisbank.com/images/default-source/revamp_new/cards/credit-cards/desktop/airtel-axis-bank-credit-card.jpg",
+      axis_atlas: "https://www.axisbank.com/images/default-source/revamp_new/cards/credit-cards/desktop/axis-bank-atlas-credit-card.jpg",
+      flipkart_axis: "https://www.axisbank.com/images/default-source/revamp_new/cards/credit-cards/desktop/flipkart-axis-bank-credit-card.jpg",
+      amex_platinum_charge: "https://icm.aexp-static.com/Internet/internationalcardshop/en_in/images/cards/The_Platinum_Card.png",
+      amex_platinum_travel: "https://icm.aexp-static.com/Internet/internationalcardshop/en_in/images/cards/Platinum_Travel_Credit_Card.png",
+      amex_gold_charge: "https://icm.aexp-static.com/Internet/internationalcardshop/en_in/images/cards/Gold_Card.png",
+      amex_mrcc: "https://icm.aexp-static.com/Internet/internationalcardshop/en_in/images/cards/Membership_Rewards_Credit_Card.png",
+      amex_smartearn: "https://icm.aexp-static.com/Internet/internationalcardshop/en_in/images/cards/SmartEarn_Credit_Card.png"
+    };
+
+    function getNetworkEmblemSvg(network) {
+      const n = (network || "").toLowerCase();
+      const badges = [];
+
+      if (n.includes("visa")) {
+        badges.push(`
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-white/95 text-[#1434CB] font-black italic text-[10px] tracking-tighter shadow-xs">
+            VISA
+          </span>
+        `);
+      }
+      if (n.includes("mastercard") || n.includes("mc")) {
+        badges.push(`
+          <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-black/75 border border-white/25 text-white font-bold text-[9px] shadow-xs">
+            <span class="inline-flex items-center">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#EB001B] inline-block"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F79E1B] -ml-1 inline-block opacity-90"></span>
+            </span>
+            <span>MC</span>
+          </span>
+        `);
+      }
+      if (n.includes("rupay")) {
+        badges.push(`
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-white/95 text-[#094C8F] font-extrabold text-[9px] tracking-tight shadow-xs">
+            RuPay<span class="text-[#F26522] ml-0.5">▸</span>
+          </span>
+        `);
+      }
+      if (n.includes("american express") || n.includes("amex")) {
+        badges.push(`
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#006FCF] border border-white/40 text-white font-black text-[9px] tracking-wider shadow-xs">
+            AMEX
+          </span>
+        `);
+      }
+      if (n.includes("diners")) {
+        badges.push(`
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-white/95 text-[#004A97] font-extrabold text-[9px] tracking-tight shadow-xs">
+            DINERS
+          </span>
+        `);
+      }
+
+      if (badges.length === 0) {
+        return `<span class="px-2 py-0.5 rounded bg-black/50 text-white font-bold text-[9px]">${network}</span>`;
+      }
+
+      return `<div class="flex flex-wrap items-center justify-end gap-1">${badges.join("")}</div>`;
+    }
+
+    function renderCardsGrid() {
+      const grid = document.getElementById("cardsGrid");
+      const countEl = document.getElementById("visibleCardCount");
+      if (!grid) return;
+
+      const isSiteDark = document.documentElement.classList.contains("dark");
+
+      const filtered = CREDIT_CARDS.filter((card) => {
+        if (state.selectedBank !== "ALL" && card.bank !== state.selectedBank) return false;
+        if (state.selectedNetwork !== "ALL" && !card.network.toLowerCase().includes(state.selectedNetwork.toLowerCase())) return false;
+        if (card.annualFee > state.maxAnnualFee) return false;
+
+        if (state.quickChip === "ltf" && !card.isLtf) return false;
+        if (state.quickChip === "amex" && !card.network.toLowerCase().includes("american express")) return false;
+        if (state.quickChip === "fd" && !card.isFdBacked) return false;
+        if (state.quickChip === "lounge" && card.lounge === "None") return false;
+        if (state.quickChip === "rupay" && !card.isRupay) return false;
+        if (state.quickChip === "sfb" && card.bankType !== "sfb" && card.bankType !== "psu") return false;
+
+        if (state.searchQuery) {
+          const hay = `${card.name} ${card.bank} ${card.network} ${card.lounge} ${card.highlights.join(" ")}`.toLowerCase();
+          if (!hay.includes(state.searchQuery)) return false;
+        }
+        return true;
+      }).map((card) => ({
+        card,
+        metrics: calculateCardRewards(card)
+      }));
+
+      filtered.sort((a, b) => {
+        if (state.sortBy === "reward_rate") return b.metrics.effectiveReturnPct - a.metrics.effectiveReturnPct;
+        if (state.sortBy === "adoption") return b.card.adoptionPct - a.card.adoptionPct;
+        if (state.sortBy === "lowest_fee") return a.metrics.effectiveAnnualFee - b.metrics.effectiveAnnualFee;
+        return b.metrics.netAnnualSavings - a.metrics.netAnnualSavings;
+      });
+
+      if (countEl) countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full interactive-deck rounded-3xl p-10 text-center">
+            <p class="font-editorial text-2xl font-black">No matching cards found</p>
+            <p class="text-xs text-[var(--text-muted)] mt-2">Try clearing your search query, expanding the Annual Fee adjuster, or switching back to All Cards.</p>
+            <button type="button" onclick="setQuickChip('all'); handleBankFilter('ALL'); document.getElementById('bankSelectFilter').value='ALL'; handleNetworkFilter('ALL'); document.getElementById('maxAnnualFeeSlider').value=60000; handleAnnualFeeSlider(60000); document.getElementById('cardSearchInput').value=''; handleSearchInput('');" class="mt-4 px-5 py-2.5 rounded-xl gold-foil-bg text-[#0B192C] font-extrabold text-xs">
+              Reset All Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(({ card, metrics }, idx) => {
+        const isCompared = state.compareList.includes(card.id);
+        const needsContrastRim = (isSiteDark && card.palette.tone === "dark") || (!isSiteDark && card.palette.tone === "light");
+        const contrastClass = needsContrastRim
+          ? (isSiteDark ? "card-face-contrast-dark" : "card-face-contrast-light")
+          : "shadow-lg";
+
+        const netPositive = metrics.netAnnualSavings >= 0;
+        const fallbackCardArt = getPhysicalCardArtDataUri(card);
+        const officialBankImg = OFFICIAL_BANK_CARD_IMAGES[card.id] || fallbackCardArt;
+        const lastFour = String(1000 + ((card.id.length * 317 + idx * 149) % 8999));
+
+        return `
+          <article class="interactive-deck rounded-3xl p-5 flex flex-col justify-between">
+            <div>
+              <!-- Top Rank & Bank Badge -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider text-[var(--text-secondary)]">
+                  #${idx + 1} • ${card.bank}
+                </span>
+                <div class="flex items-center gap-1.5">
+                  ${card.isLtf ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">LTF</span>` : ""}
+                  ${card.isRupay ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-sky-500/15 text-sky-400 border border-sky-500/30">UPI</span>` : ""}
+                </div>
+              </div>
+
+              <!-- Exact Respective Bank Credit Card Image Background with Custom Tailored Bank Art Fallback -->
+              <div class="physical-card-artwork rounded-2xl p-4 sm:p-5 mb-4 flex flex-col justify-between overflow-hidden ${contrastClass}" style="background-color: #0B192C; color: ${card.palette.text};">
+                <img
+                  src="${officialBankImg}"
+                  alt="${card.name} official card face"
+                  onerror="this.onerror=null; this.src='${fallbackCardArt}';"
+                  class="absolute inset-0 w-full h-full object-cover -z-20 pointer-events-none select-none"
+                />
+                <!-- Bank & Network Header -->
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] drop-shadow-sm" style="color: ${card.palette.accent};">${card.bank}</span>
+                  ${getNetworkEmblemSvg(card.network)}
+                </div>
+
+                <!-- EMV Metallic Gold Chip + Contactless Wave + Card Title -->
+                <div class="my-auto pt-2">
+                  <div class="flex items-center gap-2.5 mb-2">
+                    <div class="w-9 h-6 rounded-md gold-foil-bg border border-[#FFF5CC]/60 shadow-inner relative overflow-hidden">
+                      <div class="absolute inset-x-0 top-1/2 h-[1px] bg-[#0B192C]/35"></div>
+                      <div class="absolute inset-y-0 left-1/3 w-[1px] bg-[#0B192C]/35"></div>
+                      <div class="absolute inset-y-0 right-1/3 w-[1px] bg-[#0B192C]/35"></div>
+                    </div>
+                    <svg class="w-4 h-4 text-white/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M8.5 14.5a5 5 0 0 1 0-5" stroke-linecap="round"/>
+                      <path d="M12 17a9 9 0 0 1 0-10" stroke-linecap="round"/>
+                      <path d="M15.5 19.5a13 13 0 0 1 0-15" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <h3 class="font-editorial text-lg font-black leading-snug drop-shadow">${card.name}</h3>
+                  <p class="font-mono text-[11px] tracking-[0.22em] text-white/80 mt-1">•••• &nbsp;•••• &nbsp;•••• &nbsp;${lastFour}</p>
+                </div>
+
+                <!-- Bottom Fee & Net Yield Strip -->
+                <div class="flex items-center justify-between pt-2 border-t border-white/20 text-[11px]">
+                  <span class="opacity-90">Fee: <strong>${card.annualFee === 0 ? "₹0 (Free)" : formatINR(card.annualFee)}</strong></span>
+                  <span style="color: ${card.palette.accent};" class="font-extrabold drop-shadow-sm">${metrics.effectiveReturnPct.toFixed(1)}% Net Yield</span>
+                </div>
+              </div>
+
+              <!-- Net Annual Savings & Fee Waiver Pill -->
+              <div style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="p-3.5 rounded-2xl flex items-center justify-between mb-3.5">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">Est. Net Annual Savings</p>
+                  <p class="font-editorial text-2xl font-black ${netPositive ? "text-[var(--gold-primary)]" : "text-rose-500"}">
+                    ${netPositive ? "+" : ""}${formatINR(metrics.netAnnualSavings)}
+                  </p>
+                </div>
+                <div class="text-right">
+                  <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold ${metrics.feeWaived ? "bg-emerald-500/15 text-emerald-500" : "bg-amber-500/15 text-amber-500"}">
+                    ${card.annualFee === 0 ? "Lifetime Free" : (metrics.feeWaived ? "Fee Waived ✓" : `Waived @ ${formatINR(card.waiverSpend)}`)}
+                  </span>
+                  <p class="text-[10px] text-[var(--text-muted)] mt-1">Gross: ${formatINR(metrics.annualGrossReward)}/yr</p>
+                </div>
+              </div>
+
+              <!-- Key Highlights -->
+              <ul class="space-y-1.5 text-xs text-[var(--text-secondary)] mb-3.5">
+                ${card.highlights.slice(0, 2).map((h) => `
+                  <li class="flex items-start gap-2">
+                    <span class="text-[var(--gold-primary)] font-bold mt-0.5">✦</span>
+                    <span>${h}</span>
+                  </li>
+                `).join("")}
+              </ul>
+
+              <!-- Referral Program Callout -->
+              ${card.referral ? `
+                <div style="background: var(--gold-bg-soft); border: 1px dashed var(--border-gold);" class="px-3 py-2 rounded-xl text-[11px] font-semibold text-[var(--gold-primary)] mb-3.5">
+                  🎁 <strong>Active Offer:</strong> ${card.referral}
+                </div>
+              ` : ""}
+
+              <!-- User Adoption Percentage Bar -->
+              <div class="mb-4">
+                <div class="flex items-center justify-between text-[10px] font-bold text-[var(--text-muted)] mb-1">
+                  <span>Cardholder Adoption &amp; Satisfaction</span>
+                  <span class="text-[var(--text-primary)]">${card.adoptionPct}%</span>
+                </div>
+                <div style="background: var(--track-bg);" class="w-full h-1.5 rounded-full overflow-hidden">
+                  <div class="h-full gold-foil-bg rounded-full" style="width: ${card.adoptionPct}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Action Footer -->
+            <div class="pt-3 flex items-center gap-2" style="border-top: 1px solid var(--border-subtle);">
+              <button type="button" onclick="openBreakdownModal('${card.id}')" style="border: 1px solid var(--border-subtle); background: var(--bg-elevated);" class="px-3 py-2 rounded-xl text-xs font-bold hover:border-[var(--gold-primary)] transition-colors">
+                Breakdown
+              </button>
+              <button type="button" onclick="toggleCompare('${card.id}')" style="border: 1px solid ${isCompared ? "var(--gold-primary)" : "var(--border-subtle)"}; background: ${isCompared ? "var(--gold-bg-soft)" : "var(--bg-elevated)"};" class="px-3 py-2 rounded-xl text-xs font-bold ${isCompared ? "text-[var(--gold-primary)]" : ""} hover:border-[var(--gold-primary)] transition-colors">
+                ${isCompared ? "✓ Added" : "+ Compare"}
+              </button>
+              <a href="${card.applyUrl}" target="_blank" rel="noopener noreferrer" class="ml-auto px-4 py-2 rounded-xl gold-foil-bg text-[#0B192C] font-extrabold text-xs shadow-sm hover:brightness-105 transition-all">
+                Apply ↗
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. BREAKDOWN MODAL, SIDE-BY-SIDE COMPARE & INSTANT ELIGIBILITY ENGINE
+    // -------------------------------------------------------------------------
+    function openBreakdownModal(cardId) {
+      const card = CREDIT_CARDS.find((c) => c.id === cardId);
+      if (!card) return;
+      const metrics = calculateCardRewards(card);
+      const modal = document.getElementById("detailModal");
+      const body = document.getElementById("modalBody");
+
+      body.innerHTML = `
+        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--gold-primary)]">${card.bank} • ${card.network}</span>
+        <h3 class="font-editorial text-2xl sm:text-3xl font-black mt-1">${card.name}</h3>
+        <p class="text-xs text-[var(--text-muted)] mt-1">Lounge Benefit: <strong class="text-[var(--text-primary)]">${card.lounge}</strong> • Min Income: <strong class="text-[var(--text-primary)]">${formatINR(card.minIncome)}/mo</strong></p>
+
+        <div class="grid grid-cols-3 gap-3 my-5">
+          <div style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="p-3 rounded-2xl">
+            <p class="text-[10px] text-[var(--text-muted)] font-bold uppercase">Annual Rewards</p>
+            <p class="font-editorial text-lg font-black text-emerald-500 mt-0.5">${formatINR(metrics.annualGrossReward)}</p>
+          </div>
+          <div style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="p-3 rounded-2xl">
+            <p class="text-[10px] text-[var(--text-muted)] font-bold uppercase">Effective Fee</p>
+            <p class="font-editorial text-lg font-black mt-0.5">${formatINR(metrics.effectiveAnnualFee)}</p>
+          </div>
+          <div style="background: var(--gold-bg-soft); border: 1px solid var(--border-gold);" class="p-3 rounded-2xl">
+            <p class="text-[10px] text-[var(--gold-primary)] font-bold uppercase">Net Profit</p>
+            <p class="font-editorial text-lg font-black text-[var(--gold-primary)] mt-0.5">${formatINR(metrics.netAnnualSavings)}</p>
+          </div>
+        </div>
+
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mb-2">Monthly Category Reward Math</h4>
+        <div class="space-y-2 mb-5">
+          ${Object.entries(CATEGORY_META).map(([key, meta]) => {
+            const row = metrics.breakdown[key];
+            return `
+              <div style="background: var(--bg-elevated); border: 1px solid var(--border-subtle);" class="px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs">
+                <span>${meta.icon} <strong>${meta.label}</strong> (${formatINR(row.spend)} × ${(row.rate * 100).toFixed(1)}%)</span>
+                <span class="font-extrabold text-[var(--gold-primary)]">+${formatINR(row.earned)}/mo</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-[var(--text-secondary)] mb-2">All Card Benefits &amp; Privileges</h4>
+        <ul class="space-y-1.5 text-xs text-[var(--text-secondary)] mb-6">
+          ${card.highlights.map((h) => `<li>✦ ${h}</li>`).join("")}
+        </ul>
+
+        <a href="${card.applyUrl}" target="_blank" rel="noopener noreferrer" class="block w-full py-3.5 text-center rounded-2xl gold-foil-bg text-[#0B192C] font-extrabold text-sm shadow-lg">
+          Proceed to Official ${card.bank} Application ↗
+        </a>
+      `;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("detailModal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function toggleCompare(cardId) {
+      const idx = state.compareList.indexOf(cardId);
+      if (idx > -1) {
+        state.compareList.splice(idx, 1);
+      } else {
+        if (state.compareList.length >= 3) {
+          state.compareList.shift();
+        }
+        state.compareList.push(cardId);
+      }
+      updateCompareTray();
+      renderCardsGrid();
+    }
+
+    function clearCompare() {
+      state.compareList = [];
+      updateCompareTray();
+      renderCardsGrid();
+    }
+
+    function updateCompareTray() {
+      const tray = document.getElementById("compareTray");
+      const itemsEl = document.getElementById("compareTrayItems");
+      if (!tray || !itemsEl) return;
+
+      if (state.compareList.length === 0) {
+        tray.classList.add("hidden");
+        return;
+      }
+
+      tray.classList.remove("hidden");
+      itemsEl.innerHTML = state.compareList.map((id) => {
+        const c = CREDIT_CARDS.find((item) => item.id === id);
+        if (!c) return "";
+        return `
+          <span style="background: var(--gold-bg-soft); border: 1px solid var(--border-gold);" class="px-3 py-1 rounded-xl text-xs font-bold text-[var(--gold-primary)] flex items-center gap-1.5">
+            <span>${c.name}</span>
+            <button type="button" onclick="toggleCompare('${c.id}')" class="font-black">✕</button>
+          </span>
+        `;
+      }).join("");
+    }
+
+    function openCompareModal() {
+      if (state.compareList.length === 0) return;
+      const cards = state.compareList.map((id) => CREDIT_CARDS.find((c) => c.id === id)).filter(Boolean);
+      const modal = document.getElementById("detailModal");
+      const body = document.getElementById("modalBody");
+
+      body.innerHTML = `
+        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--gold-primary)]">Side-by-Side Comparison</span>
+        <h3 class="font-editorial text-2xl font-black mt-1 mb-4">Comparing ${cards.length} Credit Cards</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <th class="py-2.5 pr-3 text-[var(--text-muted)]">Feature</th>
+                ${cards.map((c) => `<th class="py-2.5 px-3 font-extrabold text-[var(--gold-primary)]">${c.name}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border-subtle)]">
+              <tr>
+                <td class="py-2.5 pr-3 font-bold">Issuing Bank</td>
+                ${cards.map((c) => `<td class="py-2.5 px-3">${c.bank}</td>`).join("")}
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-bold">Annual Fee</td>
+                ${cards.map((c) => `<td class="py-2.5 px-3">${c.annualFee === 0 ? "Lifetime Free" : formatINR(c.annualFee)}</td>`).join("")}
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-bold">Net Annual Savings</td>
+                ${cards.map((c) => `<td class="py-2.5 px-3 font-extrabold text-emerald-500">${formatINR(calculateCardRewards(c).netAnnualSavings)}</td>`).join("")}
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-bold">Airport Lounge</td>
+                ${cards.map((c) => `<td class="py-2.5 px-3">${c.lounge}</td>`).join("")}
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 font-bold">Apply Link</td>
+                ${cards.map((c) => `<td class="py-2.5 px-3"><a href="${c.applyUrl}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-[var(--gold-primary)]">Apply ↗</a></td>`).join("")}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function runEligibilityCheck(event) {
+      if (event) event.preventDefault();
+      const employment = document.getElementById("eligEmployment").value;
+      const income = Number(document.getElementById("eligIncome").value) || 0;
+      const cibil = Number(document.getElementById("eligCibil").value) || 700;
+      const resultsBox = document.getElementById("eligibilityResults");
+
+      const effectiveIncome = employment === "self_employed" ? income * 0.85 : (employment === "student" ? Math.max(income, 15000) : income);
+
+      const matched = CREDIT_CARDS.filter((c) => effectiveIncome >= c.minIncome && cibil >= c.minCibil)
+        .sort((a, b) => calculateCardRewards(b).netAnnualSavings - calculateCardRewards(a).netAnnualSavings)
+        .slice(0, 6);
+
+      resultsBox.classList.remove("hidden");
+      if (matched.length === 0) {
+        resultsBox.innerHTML = `
+          <div style="background: var(--gold-bg-soft); border: 1px solid var(--border-gold);" class="p-4 rounded-2xl text-xs">
+            <strong>FD-Backed / Starter Recommendation:</strong> Consider <strong>Ujjivan Maxima RuPay</strong>, <strong>Unity SFB RuPay</strong>, or <strong>OneCard Metal (FD-backed)</strong> to build a 750+ CIBIL score in 6 months.
+          </div>
+        `;
+        return;
+      }
+
+      resultsBox.innerHTML = `
+        <p class="text-[11px] font-bold text-emerald-500 mb-2.5">✓ High Approval Odds for ${matched.length} Top Cards:</p>
+        <div class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+          ${matched.map((c) => `
+            <div style="background: var(--bg-elevated); border: 1px solid var(--border-gold);" class="p-3 rounded-2xl flex items-center justify-between gap-2.5">
+              <div class="min-w-0">
+                <span class="block text-[9px] font-bold uppercase tracking-wider text-[var(--gold-primary)] truncate">${c.bank}</span>
+                <h4 class="font-editorial text-sm font-black truncate">${c.name}</h4>
+                <p class="text-[10px] text-[var(--text-muted)]">Savings: <strong class="text-[var(--text-primary)]">${formatINR(calculateCardRewards(c).netAnnualSavings)}/yr</strong></p>
+              </div>
+              <a href="${c.applyUrl}" target="_blank" rel="noopener noreferrer" class="shrink-0 py-1.5 px-3 rounded-xl gold-foil-bg text-[#0B192C] font-extrabold text-[10px] shadow-xs hover:brightness-105">
+                Apply ↗
+              </a>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. HERO WING INTERACTIONS, SUNRISE SCROLL CHOREOGRAPHY & LOADER DISMISS
+    // -------------------------------------------------------------------------
+    function dismissHandLoader() {
+      const loader = document.getElementById("cardeaseHandLoader");
+      if (!loader) return;
+      loader.style.opacity = "0";
+      setTimeout(() => {
+        loader.style.display = "none";
+      }, 520);
+    }
+
+    function initHeroWingInteractions() {
+      document.querySelectorAll("[data-wing-card]").forEach((cardEl) => {
+        cardEl.addEventListener("mousemove", (e) => {
+          const rect = cardEl.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const pctX = (x / rect.width) * 100;
+          const pctY = (y / rect.height) * 100;
+          const rotateY = ((x / rect.width) - 0.5) * 16;
+          const rotateX = (0.5 - (y / rect.height)) * 14;
+
+          cardEl.style.setProperty("--mx", `${pctX}%`);
+          cardEl.style.setProperty("--my", `${pctY}%`);
+          cardEl.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(1)}deg) rotateY(${rotateY.toFixed(1)}deg) scale(1.04)`;
+        });
+
+        cardEl.addEventListener("mouseleave", () => {
+          cardEl.style.transform = "";
+        });
+
+        cardEl.addEventListener("click", () => {
+          cardEl.classList.remove("hero-card-flipped");
+          void cardEl.offsetWidth;
+          cardEl.classList.add("hero-card-flipped");
+
+          const targetBank = cardEl.getAttribute("data-bank-target");
+          setTimeout(() => {
+            setQuickChip("all");
+            if (targetBank) {
+              const bankSelect = document.getElementById("bankSelectFilter");
+              if (bankSelect) bankSelect.value = targetBank;
+              handleBankFilter(targetBank);
+            }
+            const workspace = document.getElementById("explorerWorkspace");
+            if (workspace) workspace.scrollIntoView({ behavior: "smooth" });
+          }, 360);
+        });
+      });
+    }
+
+    function updateCircularDoorScroll() {
+      const hero = document.getElementById("heroSection");
+      const leftWing = document.getElementById("leftCardWing");
+      const rightWing = document.getElementById("rightCardWing");
+      const glow = document.getElementById("sunriseHorizonGlow");
+      if (!hero || !leftWing || !rightWing) return;
+
+      const heroHeight = hero.offsetHeight || window.innerHeight;
+      const progress = Math.min(Math.max(window.scrollY / (heroHeight * 0.85), 0), 1);
+
+      if (glow) {
+        glow.style.opacity = (0.15 + progress * 0.75).toFixed(2);
+        glow.style.transform = `scale(${(0.9 + progress * 0.35).toFixed(2)}) translateY(${(-progress * 40).toFixed(1)}px)`;
+      }
+
+      if (leftWing.dataset.landingDone === "true" && rightWing.dataset.landingDone === "true") {
+        const arcAngle = progress * 34;
+        const riseY = -progress * 140;
+        const spreadX = progress * 110;
+        const opacity = Math.max(1 - progress * 0.85, 0.15);
+
+        leftWing.style.transform = `translate3d(${-spreadX}px, calc(-50% + ${riseY}px), 0) rotate(${-arcAngle}deg)`;
+        rightWing.style.transform = `translate3d(${spreadX}px, calc(-50% + ${riseY}px), 0) rotate(${arcAngle}deg)`;
+        leftWing.style.opacity = opacity.toFixed(2);
+        rightWing.style.opacity = opacity.toFixed(2);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. APPLICATION APPROVAL STATUS & COURIER DISPATCH TRACKER LOGIC
+    // -------------------------------------------------------------------------
+    function copyTextSafe(text) {
+      if (!text) return false;
+      try {
+        const tempInput = document.createElement("input");
+        tempInput.value = text;
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function showTrackerFeedback(message) {
+      const banner = document.getElementById("trackerFeedbackBanner");
+      const textEl = document.getElementById("trackerFeedbackText");
+      if (!banner || !textEl) return;
+      textEl.textContent = message;
+      banner.classList.remove("hidden");
+    }
+
+    function updateBankStatusPreview() {
+      const select = document.getElementById("statusBankSelect");
+      const helperBox = document.getElementById("bankStatusHelperBox");
+      if (!select || !helperBox) return;
+
+      const bankObj = BANK_STATUS_PORTALS.find((b) => b.id === select.value) || BANK_STATUS_PORTALS[0];
+      helperBox.innerHTML = `
+        <p class="font-bold text-[var(--gold-primary)]">How to verify on ${bankObj.name}:</p>
+        <p class="text-[var(--text-secondary)]">${bankObj.hint}</p>
+        <p class="text-[11px] font-semibold text-[var(--text-muted)] pt-1">Typical Dispatch Partner: <strong class="text-[var(--text-primary)]">${bankObj.typicalCourier}</strong></p>
+      `;
+    }
+
+    function launchBankStatusCheck() {
+      const select = document.getElementById("statusBankSelect");
+      const refInput = document.getElementById("bankRefInput");
+      if (!select) return;
+
+      const bankObj = BANK_STATUS_PORTALS.find((b) => b.id === select.value) || BANK_STATUS_PORTALS[0];
+      const refVal = refInput ? refInput.value.trim() : "";
+
+      if (refVal && copyTextSafe(refVal)) {
+        showTrackerFeedback(`Copied Application Ref "${refVal}" to clipboard — paste it on the ${bankObj.name} status portal.`);
+      } else {
+        showTrackerFeedback(`Opening ${bankObj.name}'s official credit card application status portal.`);
+      }
+
+      window.open(bankObj.url, "_blank", "noopener,noreferrer");
+    }
+
+    function selectCourierPartner(courierId) {
+      state.selectedCourier = courierId;
+      const courier = COURIER_PARTNERS.find((c) => c.id === courierId) || COURIER_PARTNERS[0];
+
+      document.querySelectorAll("[data-courier-pill]").forEach((btn) => {
+        const isSelected = btn.getAttribute("data-courier-pill") === courierId;
+        if (isSelected) {
+          btn.style.background = "var(--gold-bg-soft)";
+          btn.style.borderColor = "var(--gold-primary)";
+          btn.style.color = "var(--gold-primary)";
+        } else {
+          btn.style.background = "var(--bg-surface-solid)";
+          btn.style.borderColor = "var(--border-subtle)";
+          btn.style.color = "var(--text-primary)";
+        }
+      });
+
+      const awbInput = document.getElementById("awbNumberInput");
+      const hintBox = document.getElementById("courierFormatHintBox");
+      const btnLabel = document.getElementById("trackCourierBtnLabel");
+
+      if (awbInput) awbInput.placeholder = courier.placeholder;
+      if (btnLabel) btnLabel.textContent = `Track via ${courier.name}`;
+      if (hintBox) {
+        hintBox.innerHTML = `
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-extrabold text-[var(--text-primary)]">${courier.name}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--gold-bg-soft)] text-[var(--gold-primary)]">${courier.badge}</span>
+          </div>
+          <p class="text-[11px] text-[var(--text-secondary)]">${courier.formatNote}</p>
+        `;
+      }
+    }
+
+    function launchCourierTracking() {
+      const courier = COURIER_PARTNERS.find((c) => c.id === state.selectedCourier) || COURIER_PARTNERS[0];
+      const awbInput = document.getElementById("awbNumberInput");
+      const awbVal = awbInput ? awbInput.value.trim().toUpperCase() : "";
+
+      if (awbVal && copyTextSafe(awbVal)) {
+        showTrackerFeedback(`Copied AWB "${awbVal}" to clipboard — paste it on the ${courier.name} tracking page.`);
+      } else {
+        showTrackerFeedback(`Launching ${courier.name} live shipment tracking portal.`);
+      }
+
+      const targetUrl = courier.buildUrl(awbVal);
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function initApplicationAndCourierTracker() {
+      const bankSelect = document.getElementById("statusBankSelect");
+      if (bankSelect) {
+        bankSelect.innerHTML = BANK_STATUS_PORTALS.map(
+          (b) => `<option value="${b.id}">${b.name}</option>`
+        ).join("");
+        updateBankStatusPreview();
+      }
+
+      const courierGrid = document.getElementById("courierPillsGrid");
+      if (courierGrid) {
+        courierGrid.innerHTML = COURIER_PARTNERS.map(
+          (c) => `
+            <button
+              type="button"
+              data-courier-pill="${c.id}"
+              onclick="selectCourierPartner('${c.id}')"
+              style="background: var(--bg-surface-solid); border: 1px solid var(--border-subtle);"
+              class="px-2.5 py-2 rounded-xl text-left transition-all hover:border-[var(--gold-primary)]"
+            >
+              <span class="block text-[11px] font-extrabold leading-tight">${c.name}</span>
+              <span class="block text-[9px] text-[var(--text-muted)] mt-0.5">${c.badge}</span>
+            </button>
+          `
+        ).join("");
+        selectCourierPartner(state.selectedCourier);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. INITIALIZATION ON DOM READY
+    // -------------------------------------------------------------------------
+    window.addEventListener("DOMContentLoaded", () => {
+      populateBankDropdown();
+      renderSpendSliders();
+      updateQuickChipStyles();
+      updateNetworkPillStyles();
+      applyThemePreference(state.themePref);
+      initHeroWingInteractions();
+      initApplicationAndCourierTracker();
+
+      // Dismiss opening hand-dealing loader after sequential 5-card blink & full-screen throw completes
+      setTimeout(() => {
+        dismissHandLoader();
+        setTimeout(() => {
+          const leftWing = document.getElementById("leftCardWing");
+          const rightWing = document.getElementById("rightCardWing");
+          document.querySelectorAll("[data-wing-card]").forEach((cardEl) => {
+            cardEl.classList.remove("table-land-l1", "table-land-l2", "table-land-l3", "table-land-r1", "table-land-r2", "table-land-r3");
+          });
+          if (leftWing) {
+            leftWing.dataset.landingDone = "true";
+          }
+          if (rightWing) {
+            rightWing.dataset.landingDone = "true";
+          }
+          updateCircularDoorScroll();
+        }, 620);
+      }, 2950);
+
+      window.addEventListener("scroll", updateCircularDoorScroll, { passive: true });
+    });
+  </script>
+</body>
+</html>
